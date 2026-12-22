@@ -10,7 +10,6 @@
 :root {
     --bg: #070707;
     --panel: rgba(255,255,255,.055);
-    --panel-hover: rgba(255,255,255,.09);
     --white: #fff;
     --muted: #999;
     --line: rgba(255,255,255,.12);
@@ -22,6 +21,8 @@
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+    font-family: "Copperplate Gothic 32 BC",
+        "Copperplate Gothic", Copperplate, Georgia, serif !important;
 }
 
 body {
@@ -30,12 +31,10 @@ body {
         radial-gradient(ellipse at 50% 0%, #242424 0%, transparent 55%),
         #070707;
     color: var(--white);
-    font-family: "Copperplate Gothic 32 BC",
-        "Copperplate Gothic", Copperplate, Georgia, serif;
     overflow-x: hidden;
 }
 
-button, input {
+button, input, select, textarea {
     font: inherit;
 }
 
@@ -79,7 +78,7 @@ button {
     z-index: 1;
     width: min(1100px, calc(100% - 32px));
     margin: auto;
-    padding: 38px 0 60px;
+    padding: 38px 0 90px;
 }
 
 .top {
@@ -162,7 +161,6 @@ h1 {
 
 .subtitle {
     color: var(--muted);
-    font-family: Arial, sans-serif;
     font-size: 13px;
     line-height: 1.7;
     margin-top: 12px;
@@ -190,13 +188,16 @@ h1 {
     border-radius: 13px;
     outline: none;
     transition: .25s;
-    font-family: Arial, sans-serif;
     font-size: 13px;
 }
 
 .field input:focus {
     border-color: rgba(255,255,255,.55);
     background: rgba(255,255,255,.06);
+}
+
+.field input::placeholder {
+    color: #777;
 }
 
 .btn {
@@ -250,7 +251,6 @@ h1 {
 }
 
 .auth-bottom p {
-    font-family: Arial, sans-serif;
     color: var(--muted);
     font-size: 12px;
     margin-bottom: 12px;
@@ -274,7 +274,6 @@ h1 {
     margin-top: 16px;
     padding: 12px;
     border-radius: 12px;
-    font-family: Arial, sans-serif;
     font-size: 12px;
     line-height: 1.5;
 }
@@ -302,7 +301,6 @@ h1 {
 }
 
 .dashboard-heading p {
-    font-family: Arial, sans-serif;
     color: var(--muted);
     font-size: 12px;
     margin-top: 10px;
@@ -333,7 +331,6 @@ h1 {
 
 .count {
     color: #aaa;
-    font-family: Arial, sans-serif;
     font-size: 11px;
 }
 
@@ -373,7 +370,6 @@ h1 {
     display: block;
     margin-top: 5px;
     color: var(--muted);
-    font-family: Arial, sans-serif;
     font-size: 10px;
     overflow-wrap: anywhere;
 }
@@ -390,7 +386,6 @@ h1 {
     text-align: center;
     padding: 35px 10px;
     color: #777;
-    font-family: Arial, sans-serif;
     font-size: 12px;
 }
 
@@ -414,7 +409,6 @@ h1 {
 
 .stat small {
     color: var(--muted);
-    font-family: Arial, sans-serif;
     font-size: 10px;
 }
 
@@ -443,7 +437,6 @@ h1 {
 
 .roulette-header p {
     color: var(--muted);
-    font-family: Arial, sans-serif;
     font-size: 11px;
     margin-top: 9px;
 }
@@ -602,7 +595,6 @@ h1 {
     background: #202020;
     border-radius: 12px;
     color: white;
-    font-family: Arial, sans-serif;
     font-size: 12px;
     transition: .3s;
 }
@@ -622,6 +614,93 @@ h1 {
 
 .logout {
     font-size: 10px;
+}
+
+/* MUSIC PLAYER */
+
+.music-player {
+    position: fixed;
+    z-index: 15;
+    right: 22px;
+    bottom: 22px;
+    width: min(290px, calc(100% - 30px));
+    padding: 15px;
+    border: 1px solid rgba(255,255,255,.17);
+    border-radius: 18px;
+    background: rgba(20,20,20,.88);
+    backdrop-filter: blur(22px);
+    box-shadow: 0 12px 45px rgba(0,0,0,.45);
+}
+
+.music-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.music-info {
+    min-width: 0;
+}
+
+.music-info strong {
+    display: block;
+    font-size: 11px;
+    font-weight: normal;
+}
+
+.music-info small {
+    display: block;
+    color: #999;
+    font-size: 9px;
+    margin-top: 5px;
+}
+
+.music-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.music-button {
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: rgba(255,255,255,.1);
+    color: white;
+    font-size: 13px;
+    transition: .2s;
+}
+
+.music-button:hover {
+    background: white;
+    color: black;
+}
+
+.music-volume {
+    margin-top: 13px;
+}
+
+.music-volume label {
+    display: flex;
+    justify-content: space-between;
+    color: #aaa;
+    font-size: 9px;
+    margin-bottom: 8px;
+}
+
+.music-volume input {
+    width: 100%;
+    accent-color: white;
+    cursor: pointer;
+}
+
+.music-status {
+    color: #aaa;
+    font-size: 9px;
+    margin-top: 9px;
 }
 
 @media(max-width: 720px) {
@@ -656,6 +735,11 @@ h1 {
     .winner-actions {
         flex-direction: column;
     }
+
+    .music-player {
+        right: 12px;
+        bottom: 12px;
+    }
 }
 </style>
 </head>
@@ -663,6 +747,11 @@ h1 {
 <body>
 
 <div id="stars"></div>
+
+<!-- Upload your own music.mp3 beside this HTML file -->
+<audio id="backgroundMusic" loop preload="none">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
 
 <div class="app">
 
@@ -674,7 +763,6 @@ h1 {
         <div class="version">V.1.0.0</div>
     </header>
 
-    <!-- PARTICIPANT LOGIN -->
     <section id="participantScreen" class="screen active">
         <div class="panel auth-layout">
             <div class="eyebrow">PARTICIPANT REGISTRATION</div>
@@ -715,7 +803,6 @@ h1 {
         </div>
     </section>
 
-    <!-- PARTICIPANT SUCCESS -->
     <section id="successScreen" class="screen">
         <div class="panel auth-layout" style="text-align:center">
             <div class="eyebrow">REGISTRATION COMPLETE</div>
@@ -735,7 +822,6 @@ h1 {
         </div>
     </section>
 
-    <!-- ADMIN LOGIN -->
     <section id="adminLoginScreen" class="screen">
         <div class="panel auth-layout">
             <div class="eyebrow">RESTRICTED AREA</div>
@@ -772,7 +858,6 @@ h1 {
         </div>
     </section>
 
-    <!-- ADMIN DASHBOARD -->
     <section id="adminDashboard" class="screen">
 
         <div class="dashboard-top">
@@ -855,7 +940,37 @@ h1 {
 
 </div>
 
-<!-- WINNER MODAL -->
+<!-- MUSIC PLAYER -->
+<div class="music-player">
+    <div class="music-top">
+        <div class="music-info">
+            <strong>Background Music</strong>
+            <small>GIVEAWAY ATMOSPHERE</small>
+        </div>
+
+        <div class="music-controls">
+            <button id="musicButton" class="music-button"
+                aria-label="Play music" onclick="toggleMusic()">
+                ▶
+            </button>
+        </div>
+    </div>
+
+    <div class="music-volume">
+        <label>
+            <span>VOLUME</span>
+            <span id="volumeValue">35%</span>
+        </label>
+        <input id="volumeSlider" type="range"
+            min="0" max="100" value="35"
+            oninput="changeVolume(this.value)">
+    </div>
+
+    <div id="musicStatus" class="music-status">
+        Music paused · Press play to start
+    </div>
+</div>
+
 <div id="winnerModal" class="winner-modal">
     <div class="winner-card">
         <div class="eyebrow">GIVEAWAY RESULT</div>
@@ -904,6 +1019,55 @@ for (let i = 0; i < 65; i++) {
     star.style.opacity = Math.random() * .7 + .2;
     starsContainer.appendChild(star);
 }
+
+/* MUSIC */
+
+const music = document.getElementById("backgroundMusic");
+const musicButton = document.getElementById("musicButton");
+const musicStatus = document.getElementById("musicStatus");
+const volumeSlider = document.getElementById("volumeSlider");
+
+music.volume = 0.35;
+
+function updateMusicUI() {
+    if (music.paused) {
+        musicButton.textContent = "▶";
+        musicButton.setAttribute("aria-label", "Play music");
+        musicStatus.textContent = "Music paused · Press play to start";
+    } else {
+        musicButton.textContent = "Ⅱ";
+        musicButton.setAttribute("aria-label", "Pause music");
+        musicStatus.textContent = "Now playing · Background music";
+    }
+}
+
+async function toggleMusic() {
+    if (music.paused) {
+        try {
+            await music.play();
+            updateMusicUI();
+        } catch (error) {
+            musicStatus.textContent = "Couldn't load music · Check music.mp3";
+            showToast("Please check that music.mp3 is uploaded.");
+        }
+    } else {
+        music.pause();
+        updateMusicUI();
+    }
+}
+
+function changeVolume(value) {
+    music.volume = Number(value) / 100;
+    document.getElementById("volumeValue").textContent = value + "%";
+}
+
+music.addEventListener("play", updateMusicUI);
+music.addEventListener("pause", updateMusicUI);
+music.addEventListener("error", () => {
+    musicStatus.textContent = "Music file unavailable";
+});
+
+updateMusicUI();
 
 /* STORAGE */
 
@@ -977,7 +1141,6 @@ document.getElementById("participantForm").addEventListener("submit", function(e
     saveParticipants();
 
     document.getElementById("registeredName").textContent = username;
-
     document.getElementById("participantForm").reset();
     document.getElementById("participantMessage").className = "message";
 
@@ -995,7 +1158,6 @@ document.getElementById("adminForm").addEventListener("submit", function(event) 
     if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
         document.getElementById("adminForm").reset();
         document.getElementById("adminMessage").className = "message";
-
         showScreen("adminDashboard");
     } else {
         showMessage("adminMessage", "Incorrect administrator credentials.", "error");
@@ -1052,6 +1214,8 @@ function renderParticipants() {
         list.appendChild(row);
     });
 }
+
+/* REMOVE PARTICIPANT */
 
 function removeParticipant(id) {
     if (isSpinning) return;
@@ -1143,9 +1307,6 @@ function spinRoulette() {
     const winnerIndex = secureRandomIndex(participants.length);
     currentWinner = participants[winnerIndex];
 
-    const itemWidth = 190;
-    const center = windowElement.clientWidth / 2;
-
     const repeated = [];
 
     for (let round = 0; round < 8; round++) {
@@ -1159,7 +1320,7 @@ function spinRoulette() {
 
     track.innerHTML = "";
 
-    repeated.forEach((participant, index) => {
+    repeated.forEach(participant => {
         const item = document.createElement("div");
         item.className = "roulette-item";
         item.textContent = participant.username;
@@ -1172,6 +1333,8 @@ function spinRoulette() {
     });
 
     const winnerElement = track.querySelector('[data-winner="true"]');
+    const center = windowElement.clientWidth / 2;
+
     const target = winnerElement.offsetLeft +
         winnerElement.offsetWidth / 2 - center;
 
