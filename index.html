@@ -553,15 +553,175 @@ h1 {
 .music-volume input {width:100%;accent-color:white}
 .music-status {color:#aaa;font-size:9px;margin-top:9px}
 
-@media(max-width:720px) {
-    .dashboard-grid {grid-template-columns:1fr}
-    .app {width:calc(100% - 22px);padding-top:25px}
-    .auth-layout {margin:35px auto;padding:24px 19px}
-    .section,.roulette-panel {padding:18px}
-    .brand {font-size:19px}
-    .roulette-item {flex-basis:150px;width:150px}
-    .winner-actions {flex-direction:column}
-    .music-player {right:12px;bottom:12px}
+
+/* RESPONSIVE MOBILE DESIGN */
+
+@media (min-width:721px) and (max-width:1024px) {
+    .app {
+        width:calc(100% - 40px);
+    }
+
+    .dashboard-grid {
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media (max-width:720px) {
+    body {
+        min-height:100dvh;
+    }
+
+    .app {
+        width:calc(100% - 24px);
+        padding:22px 0 150px;
+    }
+
+    .top {
+        align-items:flex-start;
+        gap:10px;
+        margin-bottom:24px;
+    }
+
+    .brand {
+        font-size:17px;
+        line-height:1.4;
+    }
+
+    .brand small {
+        font-size:8px;
+        letter-spacing:1px;
+    }
+
+    .version {
+        padding:7px 9px;
+        font-size:8px;
+        white-space:nowrap;
+    }
+
+    .auth-layout {
+        width:100%;
+        margin:25px auto;
+        padding:25px 19px;
+    }
+
+    h1 {
+        font-size:27px;
+    }
+
+    .subtitle {
+        font-size:12px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns:1fr;
+        gap:13px;
+    }
+
+    .section,
+    .roulette-panel {
+        padding:17px;
+    }
+
+    .dashboard-heading h1 {
+        font-size:25px;
+    }
+
+    .dashboard-top {
+        align-items:flex-start;
+    }
+
+    .logout {
+        padding:0 12px;
+    }
+
+    .roulette-window {
+        height:85px;
+    }
+
+    .roulette-item {
+        flex:0 0 135px;
+        width:135px;
+        height:55px;
+        font-size:10px;
+    }
+
+    .roulette-window:before,
+    .roulette-window:after {
+        width:35px;
+    }
+
+    .spin-btn {
+        width:100%;
+        min-width:0;
+    }
+
+    .winner-card,
+    .confirm-card {
+        padding:27px 19px;
+    }
+
+    .winner-actions {
+        flex-direction:column;
+    }
+
+    .confirm-actions {
+        flex-direction:column;
+    }
+
+    .music-player {
+        right:12px;
+        bottom:12px;
+        width:calc(100% - 24px);
+        padding:12px 14px;
+    }
+
+    .participant {
+        padding:11px;
+    }
+
+    .participant-info strong {
+        font-size:11px;
+    }
+
+    .participant-info small {
+        font-size:9px;
+    }
+
+    .btn {
+        min-height:45px;
+    }
+}
+
+@media (max-width:380px) {
+    .brand {
+        font-size:14px;
+    }
+
+    .brand small {
+        font-size:7px;
+    }
+
+    .auth-layout {
+        padding:22px 15px;
+    }
+
+    .section,
+    .roulette-panel {
+        padding:14px;
+    }
+
+    .discord-value strong {
+        font-size:10px;
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration:.01ms !important;
+        transition-duration:.01ms !important;
+    }
 }
 </style>
 </head>
