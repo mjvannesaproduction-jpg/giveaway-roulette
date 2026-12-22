@@ -1,0 +1,1175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giveaway Roulette</title>
+
+<link href="https://fonts.cdnfonts.com/css/glacial-indifference" rel="stylesheet">
+
+<style>
+:root {
+    --black:#050505;
+    --white:#fff;
+    --gray:#999;
+    --border:rgba(255,255,255,.13);
+}
+
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    min-height:100vh;
+    background:var(--black);
+    color:white;
+    font-family:'Glacial Indifference',sans-serif;
+    overflow-x:hidden;
+}
+
+button,input { font:inherit; }
+button { cursor:pointer; -webkit-tap-highlight-color:transparent; }
+
+body::before {
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    background:
+        radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.16),transparent 45%),
+        radial-gradient(ellipse at 0% 80%,rgba(255,255,255,.06),transparent 35%),
+        radial-gradient(ellipse at 100% 60%,rgba(255,255,255,.05),transparent 35%);
+    pointer-events:none;
+}
+
+/* STARS */
+
+#star-background {
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+.falling-star {
+    position:absolute;
+    top:-20px;
+    background:white;
+    border-radius:50%;
+    box-shadow:0 0 8px 2px rgba(255,255,255,.5);
+    animation:starFall linear infinite;
+}
+
+@keyframes starFall {
+    0% { transform:translate(0,-20px);opacity:0; }
+    10% { opacity:.8; }
+    85% { opacity:.6; }
+    100% { transform:translate(70px,110vh);opacity:0; }
+}
+
+/* LAYOUT */
+
+.app {
+    width:100%;
+    min-height:100vh;
+    padding:30px 20px 45px;
+}
+
+.container {
+    width:min(1100px,100%);
+    margin:auto;
+}
+
+.glass {
+    background:linear-gradient(145deg,
+        rgba(255,255,255,.105),
+        rgba(255,255,255,.025) 60%,
+        rgba(255,255,255,.055));
+    border:1px solid rgba(255,255,255,.15);
+    box-shadow:
+        0 25px 80px rgba(0,0,0,.55),
+        inset 0 1px 1px rgba(255,255,255,.18);
+    backdrop-filter:blur(30px);
+    -webkit-backdrop-filter:blur(30px);
+    border-radius:28px;
+}
+
+.header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    margin-bottom:28px;
+}
+
+.brand h1 {
+    font-size:29px;
+    font-weight:400;
+    letter-spacing:-1px;
+}
+
+.brand p {
+    font-size:12px;
+    color:#888;
+    margin-top:5px;
+    font-style:italic;
+}
+
+.version {
+    padding:9px 15px;
+    border:1px solid var(--border);
+    border-radius:30px;
+    color:#aaa;
+    font-size:10px;
+    letter-spacing:1px;
+}
+
+/* DASHBOARD */
+
+.dashboard {
+    display:grid;
+    grid-template-columns:minmax(0,1.45fr) minmax(290px,.75fr);
+    gap:20px;
+    align-items:start;
+}
+
+.panel {
+    padding:25px;
+    min-width:0;
+}
+
+.panel-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.panel-heading h2 {
+    font-size:19px;
+    font-weight:400;
+}
+
+.panel-heading p {
+    color:#888;
+    font-size:11px;
+    margin-top:5px;
+}
+
+/* WHEEL */
+
+.wheel-panel {
+    text-align:center;
+    overflow:hidden;
+}
+
+.wheel-area {
+    width:min(100%,470px);
+    aspect-ratio:1;
+    margin:27px auto 15px;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.wheel-frame {
+    width:100%;
+    height:100%;
+    padding:9px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.27);
+    background:linear-gradient(145deg,#555,#111 40%,#333);
+    box-shadow:
+        0 15px 55px rgba(0,0,0,.8),
+        0 0 35px rgba(255,255,255,.08),
+        inset 0 1px 3px rgba(255,255,255,.4);
+    position:relative;
+}
+
+#wheelCanvas {
+    display:block;
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    transform:rotate(0deg);
+    transition:none;
+}
+
+.wheel-center {
+    position:absolute;
+    width:66px;
+    height:66px;
+    border-radius:50%;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    z-index:3;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:radial-gradient(circle at 35% 25%,#fff,#aaa 45%,#333 100%);
+    border:4px solid #111;
+    box-shadow:0 0 20px rgba(0,0,0,.8);
+    color:#111;
+    font-size:19px;
+}
+
+.wheel-pointer {
+    position:absolute;
+    z-index:5;
+    top:-8px;
+    left:50%;
+    transform:translateX(-50%);
+    width:0;
+    height:0;
+    border-left:17px solid transparent;
+    border-right:17px solid transparent;
+    border-top:0;
+    border-bottom:35px solid white;
+    filter:drop-shadow(0 3px 6px rgba(255,255,255,.3));
+}
+
+.wheel-status {
+    color:#999;
+    font-size:12px;
+    min-height:20px;
+    margin:15px 0 20px;
+}
+
+.spin-button {
+    width:min(350px,100%);
+    padding:17px;
+    border:0;
+    border-radius:30px;
+    background:white;
+    color:black;
+    font-size:14px;
+    transition:.25s;
+    box-shadow:0 5px 25px rgba(255,255,255,.13);
+}
+
+.spin-button:hover:not(:disabled) {
+    transform:translateY(-3px);
+    box-shadow:0 8px 35px rgba(255,255,255,.25);
+}
+
+.spin-button:active:not(:disabled) {
+    transform:scale(.98);
+}
+
+.spin-button:disabled {
+    opacity:.35;
+    cursor:not-allowed;
+}
+
+/* ENTRIES */
+
+.entries-panel {
+    min-height:400px;
+}
+
+.count-badge {
+    border:1px solid var(--border);
+    border-radius:30px;
+    padding:7px 12px;
+    color:#ccc;
+    font-size:11px;
+    white-space:nowrap;
+}
+
+.entry-form {
+    display:flex;
+    gap:8px;
+    margin:25px 0 18px;
+}
+
+.entry-form input {
+    width:100%;
+    min-width:0;
+    padding:14px;
+    border:1px solid var(--border);
+    background:rgba(0,0,0,.4);
+    color:white;
+    border-radius:13px;
+    outline:none;
+    font-size:12px;
+    transition:.25s;
+}
+
+.entry-form input:focus {
+    border-color:white;
+    box-shadow:0 0 20px rgba(255,255,255,.08);
+}
+
+.entry-form input::placeholder { color:#666; }
+
+.add-button {
+    border:0;
+    background:white;
+    color:black;
+    padding:0 18px;
+    border-radius:13px;
+    font-size:12px;
+    white-space:nowrap;
+}
+
+.add-button:hover { opacity:.8; }
+
+.list-label {
+    display:flex;
+    justify-content:space-between;
+    color:#888;
+    font-size:11px;
+    padding-bottom:12px;
+    border-bottom:1px solid var(--border);
+}
+
+.player-list {
+    max-height:320px;
+    overflow-y:auto;
+    margin-top:10px;
+    padding-right:3px;
+}
+
+.player-list::-webkit-scrollbar { width:3px; }
+.player-list::-webkit-scrollbar-thumb {
+    background:#555;
+    border-radius:10px;
+}
+
+.player {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    padding:12px;
+    margin-bottom:7px;
+    border:1px solid rgba(255,255,255,.08);
+    background:rgba(0,0,0,.23);
+    border-radius:13px;
+    animation:fadeIn .3s ease;
+}
+
+.player-name {
+    font-size:12px;
+    overflow-wrap:anywhere;
+}
+
+.player-number {
+    color:#666;
+    margin-right:9px;
+    font-size:10px;
+}
+
+.remove-button {
+    border:0;
+    background:transparent;
+    color:#888;
+    font-size:19px;
+    padding:0 5px;
+}
+
+.remove-button:hover { color:white; }
+
+.empty-state {
+    padding:65px 10px;
+    text-align:center;
+    color:#666;
+    font-size:12px;
+    font-style:italic;
+}
+
+.entry-actions {
+    display:flex;
+    gap:8px;
+    margin-top:15px;
+}
+
+.secondary-button {
+    flex:1;
+    padding:12px 5px;
+    background:rgba(255,255,255,.035);
+    border:1px solid var(--border);
+    border-radius:12px;
+    color:#aaa;
+    font-size:10px;
+    transition:.2s;
+}
+
+.secondary-button:hover {
+    background:rgba(255,255,255,.12);
+    color:white;
+}
+
+.storage-note {
+    margin-top:17px;
+    color:#666;
+    font-size:10px;
+    line-height:1.7;
+}
+
+/* WINNER */
+
+.modal {
+    position:fixed;
+    inset:0;
+    z-index:20;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:rgba(0,0,0,.82);
+    backdrop-filter:blur(18px);
+    opacity:0;
+    visibility:hidden;
+    transition:.4s;
+}
+
+.modal.show {
+    opacity:1;
+    visibility:visible;
+}
+
+.winner-box {
+    width:min(420px,100%);
+    padding:40px 27px;
+    text-align:center;
+    border-radius:30px;
+    border:1px solid rgba(255,255,255,.2);
+    background:linear-gradient(145deg,#252525,#080808);
+    box-shadow:0 25px 100px rgba(0,0,0,.8);
+    transform:scale(.85);
+    transition:.4s;
+}
+
+.modal.show .winner-box { transform:scale(1); }
+
+.winner-icon {
+    font-size:40px;
+    margin-bottom:15px;
+}
+
+.winner-box h2 {
+    font-size:31px;
+    font-weight:400;
+}
+
+.winner-box p {
+    color:#999;
+    font-size:12px;
+    margin-top:8px;
+    font-style:italic;
+}
+
+.winner-name {
+    background:white;
+    color:black;
+    border-radius:16px;
+    padding:22px 12px;
+    margin:25px 0;
+    font-size:clamp(24px,6vw,35px);
+    overflow-wrap:anywhere;
+    box-shadow:0 0 35px rgba(255,255,255,.16);
+}
+
+.winner-close {
+    width:100%;
+    padding:15px;
+    background:white;
+    color:black;
+    border:0;
+    border-radius:30px;
+}
+
+.toast {
+    position:fixed;
+    bottom:25px;
+    left:50%;
+    transform:translate(-50%,20px);
+    background:#252525;
+    border:1px solid var(--border);
+    border-radius:30px;
+    padding:13px 20px;
+    font-size:12px;
+    opacity:0;
+    pointer-events:none;
+    transition:.3s;
+    z-index:30;
+    text-align:center;
+    max-width:calc(100% - 30px);
+}
+
+.toast.show {
+    opacity:1;
+    transform:translate(-50%,0);
+}
+
+.footer {
+    text-align:center;
+    color:#666;
+    font-size:11px;
+    font-style:italic;
+    margin-top:30px;
+}
+
+@keyframes fadeIn {
+    from { opacity:0;transform:translateY(6px); }
+    to { opacity:1;transform:translateY(0); }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:800px) {
+    .dashboard {
+        grid-template-columns:1fr;
+    }
+
+    .wheel-area {
+        width:min(100%,430px);
+    }
+}
+
+@media(max-width:480px) {
+    .app { padding:20px 12px 35px; }
+
+    .header {
+        align-items:flex-start;
+        flex-direction:column;
+    }
+
+    .brand h1 { font-size:26px; }
+
+    .panel { padding:18px; }
+
+    .wheel-area {
+        width:min(100%,340px);
+    }
+
+    .wheel-center {
+        width:54px;
+        height:54px;
+        font-size:16px;
+    }
+
+    .entry-form input { padding:13px 10px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    #star-background { display:none; }
+    *,*::before,*::after {
+        animation-duration:.01ms!important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="star-background"></div>
+
+<div class="app">
+<div class="container">
+
+<header class="header">
+    <div class="brand">
+        <h1>Giveaway Roulette.</h1>
+        <p><i>Your giveaway. Your lucky winner.</i></p>
+    </div>
+    <div class="version">V.1.0.0 · ROULETTE SYSTEM</div>
+</header>
+
+<main class="dashboard">
+
+<!-- ROULETTE WHEEL -->
+
+<section class="panel glass wheel-panel">
+
+    <div class="panel-heading">
+        <div>
+            <h2>Lucky Roulette</h2>
+            <p>Spin the wheel and find your winner.</p>
+        </div>
+    </div>
+
+    <div class="wheel-area">
+
+        <div class="wheel-pointer"></div>
+
+        <div class="wheel-frame">
+            <canvas id="wheelCanvas"></canvas>
+        </div>
+
+        <div class="wheel-center">✦</div>
+
+    </div>
+
+    <p class="wheel-status" id="wheelStatus">
+        Waiting for player entries.
+    </p>
+
+    <button class="spin-button" id="spinButton" disabled>
+        Spin Roulette →
+    </button>
+
+</section>
+
+<!-- PLAYER ENTRIES -->
+
+<section class="panel glass entries-panel">
+
+    <div class="panel-heading">
+        <div>
+            <h2>Player Entries</h2>
+            <p>Manage your giveaway participants.</p>
+        </div>
+        <span class="count-badge" id="entryCount">0 Players</span>
+    </div>
+
+    <form class="entry-form" id="entryForm">
+
+        <input
+            type="text"
+            id="playerInput"
+            placeholder="Enter username..."
+            maxlength="40"
+            autocomplete="off"
+            required
+        >
+
+        <button class="add-button" type="submit">
+            Add +
+        </button>
+
+    </form>
+
+    <div class="list-label">
+        <span>Registered players</span>
+        <span>Actions</span>
+    </div>
+
+    <div class="player-list" id="playerList"></div>
+
+    <div class="entry-actions">
+        <button class="secondary-button" id="shuffleButton">
+            Shuffle
+        </button>
+
+        <button class="secondary-button" id="clearButton">
+            Clear all
+        </button>
+    </div>
+
+    <p class="storage-note">
+        <i>Your entries are automatically saved in this browser. Refreshing the page will not remove them.</i>
+    </p>
+
+</section>
+
+</main>
+
+<footer class="footer">
+    made by, fushiangggg
+</footer>
+
+</div>
+</div>
+
+<!-- WINNER POPUP -->
+
+<div class="modal" id="winnerModal">
+
+    <div class="winner-box">
+
+        <div class="winner-icon">✦</div>
+
+        <h2>We have a winner!</h2>
+
+        <p>Congratulations to our lucky participant.</p>
+
+        <div class="winner-name" id="winnerName"></div>
+
+        <button class="winner-close" id="winnerClose">
+            Continue →
+        </button>
+
+    </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+/* STORAGE */
+
+const STORAGE_KEY = "giveawayRouletteEntries_v2";
+
+let players = [];
+
+try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (Array.isArray(saved)) {
+        players = saved.filter(
+            name => typeof name === "string" && name.trim()
+        );
+    }
+} catch {
+    players = [];
+}
+
+let isSpinning = false;
+let currentRotation = 0;
+let currentWinner = null;
+let spinTimer = null;
+
+const canvas = document.getElementById("wheelCanvas");
+const ctx = canvas.getContext("2d");
+
+const playerList = document.getElementById("playerList");
+const entryCount = document.getElementById("entryCount");
+const spinButton = document.getElementById("spinButton");
+const wheelStatus = document.getElementById("wheelStatus");
+const winnerModal = document.getElementById("winnerModal");
+const toast = document.getElementById("toast");
+
+const TAU = Math.PI * 2;
+
+/* RANDOM NUMBER */
+
+function randomIndex(max) {
+
+    if (max <= 1) return 0;
+
+    if (window.crypto && window.crypto.getRandomValues) {
+
+        const range = 0x100000000;
+        const limit = range - range % max;
+        const buffer = new Uint32Array(1);
+
+        let value;
+
+        do {
+            window.crypto.getRandomValues(buffer);
+            value = buffer[0];
+        } while (value >= limit);
+
+        return value % max;
+    }
+
+    return Math.floor(Math.random() * max);
+}
+
+/* SAVE */
+
+function savePlayers() {
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(players));
+    } catch {
+        showToast("Unable to save entries.");
+    }
+}
+
+/* TOAST */
+
+function showToast(message) {
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(window.toastTimer);
+
+    window.toastTimer = setTimeout(() => {
+        toast.classList.remove("show");
+    },2500);
+
+}
+
+/* DRAW WHEEL */
+
+function drawWheel() {
+
+    const rect = canvas.getBoundingClientRect();
+
+    if (!rect.width || !rect.height) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    canvas.width = Math.round(rect.width * dpr);
+    canvas.height = Math.round(rect.height * dpr);
+
+    const size = rect.width;
+    const center = size / 2;
+    const radius = center - 5;
+
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    ctx.clearRect(0,0,size,size);
+
+    if (players.length === 0) {
+
+        ctx.beginPath();
+        ctx.arc(center,center,radius,0,TAU);
+        ctx.fillStyle = "#171717";
+        ctx.fill();
+
+        ctx.fillStyle = "#777";
+        ctx.font = "15px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("Add players",center,center);
+
+        return;
+    }
+
+    const slice = TAU / players.length;
+
+    const colors = [
+        "#171717",
+        "#303030",
+        "#222222",
+        "#3a3a3a",
+        "#111111",
+        "#292929"
+    ];
+
+    players.forEach((name,index) => {
+
+        const start = -Math.PI / 2 + index * slice;
+        const end = start + slice;
+
+        ctx.beginPath();
+        ctx.moveTo(center,center);
+        ctx.arc(center,center,radius,start,end);
+        ctx.closePath();
+
+        ctx.fillStyle = colors[index % colors.length];
+        ctx.fill();
+
+        ctx.strokeStyle = "rgba(255,255,255,.65)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        // NAME LABEL
+
+        ctx.save();
+
+        ctx.translate(center,center);
+        ctx.rotate(start + slice / 2);
+
+        const maxFont = Math.max(
+            7,
+            Math.min(13, 230 / players.length)
+        );
+
+        ctx.font = `400 ${maxFont}px Arial, sans-serif`;
+        ctx.fillStyle = "#fff";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        const labelRadius = radius * 0.68;
+
+        let label = name;
+
+        const maxWidth = Math.max(20, labelRadius * 0.72);
+
+        while (
+            label.length > 3 &&
+            ctx.measureText(label).width > maxWidth
+        ) {
+            label = label.slice(0,-2) + "…";
+        }
+
+        ctx.fillText(label,labelRadius,0,maxWidth);
+
+        ctx.restore();
+
+    });
+
+    // OUTER RING
+
+    ctx.beginPath();
+    ctx.arc(center,center,radius,0,TAU);
+    ctx.strokeStyle = "#aaa";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+}
+
+/* PLAYER LIST */
+
+function renderPlayers() {
+
+    playerList.innerHTML = "";
+
+    entryCount.textContent =
+        players.length + (players.length === 1 ? " Player" : " Players");
+
+    spinButton.disabled = players.length === 0 || isSpinning;
+
+    if (players.length === 0) {
+
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "No players added yet.";
+
+        playerList.appendChild(empty);
+
+    } else {
+
+        players.forEach((name,index) => {
+
+            const row = document.createElement("div");
+            row.className = "player";
+
+            const label = document.createElement("span");
+            label.className = "player-name";
+
+            const number = document.createElement("span");
+            number.className = "player-number";
+            number.textContent = String(index + 1).padStart(2,"0");
+
+            label.append(number,document.createTextNode(name));
+
+            const remove = document.createElement("button");
+            remove.className = "remove-button";
+            remove.textContent = "×";
+            remove.setAttribute("aria-label","Remove " + name);
+
+            remove.addEventListener("click",() => {
+
+                if (isSpinning) return;
+
+                players.splice(index,1);
+
+                savePlayers();
+                renderPlayers();
+
+                showToast("Player removed.");
+
+            });
+
+            row.append(label,remove);
+            playerList.appendChild(row);
+
+        });
+
+    }
+
+    drawWheel();
+
+}
+
+/* ADD PLAYER */
+
+document.getElementById("entryForm")
+.addEventListener("submit",event => {
+
+    event.preventDefault();
+
+    if (isSpinning) return;
+
+    const input = document.getElementById("playerInput");
+    const name = input.value.trim();
+
+    if (!name) return;
+
+    players.push(name);
+
+    savePlayers();
+    renderPlayers();
+
+    input.value = "";
+    input.focus();
+
+    wheelStatus.textContent = "Ready to spin.";
+
+    showToast("Player added successfully!");
+
+});
+
+/* SHUFFLE */
+
+document.getElementById("shuffleButton")
+.addEventListener("click",() => {
+
+    if (isSpinning) return;
+
+    if (players.length < 2) {
+        showToast("Add more players first.");
+        return;
+    }
+
+    for (let i = players.length - 1; i > 0; i--) {
+
+        const j = randomIndex(i + 1);
+
+        [players[i],players[j]] =
+        [players[j],players[i]];
+
+    }
+
+    savePlayers();
+    renderPlayers();
+
+    showToast("Entries shuffled!");
+
+});
+
+/* CLEAR */
+
+document.getElementById("clearButton")
+.addEventListener("click",() => {
+
+    if (isSpinning) return;
+
+    if (!players.length) {
+        showToast("No entries to clear.");
+        return;
+    }
+
+    if (!confirm("Remove all player entries?")) return;
+
+    players = [];
+    currentWinner = null;
+    currentRotation = 0;
+
+    canvas.style.transition = "none";
+    canvas.style.transform = "rotate(0deg)";
+
+    savePlayers();
+    renderPlayers();
+
+    wheelStatus.textContent = "Waiting for player entries.";
+
+    showToast("All entries cleared.");
+
+});
+
+/* SPIN ROULETTE */
+
+spinButton.addEventListener("click",spinWheel);
+
+function spinWheel() {
+
+    if (isSpinning || players.length === 0) return;
+
+    isSpinning = true;
+    spinButton.disabled = true;
+
+    currentWinner = null;
+
+    const winningIndex = randomIndex(players.length);
+    const winner = players[winningIndex];
+
+    const slice = TAU / players.length;
+
+    // The winning segment's center must finish at the top pointer.
+
+    const segmentCenter =
+        -Math.PI / 2 + (winningIndex + 0.5) * slice;
+
+    const desiredRotation =
+        (-Math.PI / 2 - segmentCenter + TAU) % TAU;
+
+    const normalizedCurrent =
+        ((currentRotation % TAU) + TAU) % TAU;
+
+    let extraRotation =
+        (desiredRotation - normalizedCurrent + TAU) % TAU;
+
+    // Add multiple complete turns for the spinning effect.
+
+    const fullTurns = 7 + randomIndex(4);
+
+    const finalRotation =
+        currentRotation + fullTurns * TAU + extraRotation;
+
+    const duration = 8500;
+
+    wheelStatus.textContent = "The wheel is spinning...";
+
+    canvas.style.transition =
+        `transform ${duration}ms cubic-bezier(.08,.72,.12,1)`;
+
+    canvas.style.transform =
+        `rotate(${finalRotation}rad)`;
+
+    spinTimer = setTimeout(() => {
+
+        currentRotation = finalRotation;
+
+        isSpinning = false;
+        currentWinner = winner;
+
+        spinButton.disabled = false;
+
+        wheelStatus.textContent = "Roulette completed!";
+
+        document.getElementById("winnerName").textContent = winner;
+
+        winnerModal.classList.add("show");
+
+    },duration + 100);
+
+}
+
+/* CLOSE WINNER */
+
+document.getElementById("winnerClose")
+.addEventListener("click",() => {
+
+    winnerModal.classList.remove("show");
+
+    wheelStatus.textContent =
+        currentWinner
+        ? "Winner selected: " + currentWinner
+        : "Ready to spin.";
+
+});
+
+/* WINDOW RESIZE */
+
+let resizeTimer;
+
+window.addEventListener("resize",() => {
+
+    clearTimeout(resizeTimer);
+
+    resizeTimer = setTimeout(drawWheel,150);
+
+});
+
+/* FALLING STARS */
+
+const starBackground = document.getElementById("star-background");
+
+for (let i = 0; i < 75; i++) {
+
+    const star = document.createElement("span");
+
+    star.className = "falling-star";
+
+    const size = Math.random() * 2 + 1;
+
+    star.style.left = Math.random() * 100 + "%";
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+    star.style.animationDuration = (5 + Math.random() * 12) + "s";
+    star.style.animationDelay = (Math.random() * -17) + "s";
+
+    starBackground.appendChild(star);
+
+}
+
+/* INITIALIZE */
+
+renderPlayers();
+
+</script>
+
+</body>
+</html>
