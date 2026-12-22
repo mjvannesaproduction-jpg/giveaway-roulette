@@ -489,12 +489,49 @@ footer {
         transition-duration:.01ms!important;
     }
 }
+
+#joinGate{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.72);backdrop-filter:blur(18px)}
+.gate-card{width:min(430px,100%);padding:32px;border:1px solid var(--border);border-radius:27px;background:linear-gradient(145deg,#242424,#080808);box-shadow:0 25px 90px #000;text-align:center}
+.gate-card h2{font-size:27px;font-weight:400;margin-bottom:8px}
+.gate-card p{color:#999;font-size:12px;margin-bottom:22px}
+.gate-card input{display:block;width:100%;margin:9px 0;flex:auto}
+.gate-action{width:100%;padding:14px;border:0;border-radius:25px;background:#fff;color:#000;margin-top:10px}
+.gate-secondary{background:transparent;color:#fff;border:1px solid var(--border)}
+.gate-hidden{display:none!important}
+.gate-note{font-size:11px;color:#777;margin-top:15px;line-height:1.5}
+
 </style>
 </head>
 
 <body>
 
 <div id="star-background"></div>
+
+<div id="joinGate">
+  <section class="gate-card" id="joinCard">
+    <h2>Join the Giveaway</h2>
+    <p>Enter your Discord details to register.</p>
+    <form id="joinForm">
+      <input id="discordUser" placeholder="Discord user" maxlength="40" autocomplete="off" required>
+      <input id="discordId" placeholder="Discord ID" maxlength="30" inputmode="numeric" autocomplete="off" required>
+      <button class="gate-action" type="submit">JOIN GIVEAWAY</button>
+    </form>
+    <button class="gate-action gate-secondary" id="showAdminLogin" type="button">Admin Login</button>
+    <div class="gate-note">Joining registers your details on this browser. The admin panel is available to the organizer.</div>
+  </section>
+  <section class="gate-card gate-hidden" id="adminCard">
+    <h2>Admin Login</h2>
+    <p>Sign in to open the giveaway roulette.</p>
+    <form id="adminForm">
+      <input id="adminUser" placeholder="Username" autocomplete="username" required>
+      <input id="adminPass" type="password" placeholder="Password" autocomplete="current-password" required>
+      <button class="gate-action" type="submit">LOG IN</button>
+    </form>
+    <button class="gate-action gate-secondary" id="backToJoin" type="button">Back</button>
+    <div class="gate-note">This is a casual front-end password gate, not secure authentication.</div>
+  </section>
+</div>
+
 
 <div class="app">
 
@@ -603,6 +640,48 @@ footer {
 
 <script>
 
+/* JOIN + ADMIN ACCESS */
+const joinGate = document.getElementById("joinGate");
+const joinCard = document.getElementById("joinCard");
+const adminCard = document.getElementById("adminCard");
+document.getElementById("showAdminLogin").addEventListener("click", () => {
+    joinCard.classList.add("gate-hidden");
+    adminCard.classList.remove("gate-hidden");
+});
+document.getElementById("backToJoin").addEventListener("click", () => {
+    adminCard.classList.add("gate-hidden");
+    joinCard.classList.remove("gate-hidden");
+});
+document.getElementById("joinForm").addEventListener("submit", event => {
+    event.preventDefault();
+    const user = document.getElementById("discordUser").value.trim();
+    const id = document.getElementById("discordId").value.trim();
+    if (!user || !id) return;
+    let current = [];
+    try { current = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch {}
+    const entry = user + " (Discord ID: " + id + ")";
+    if (current.some(item => String(item).toLowerCase() === entry.toLowerCase())) {
+        alert("You have already joined on this browser.");
+        return;
+    }
+    current.push(entry);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
+    document.getElementById("joinForm").reset();
+    alert("Your entry has been saved on this browser!");
+});
+document.getElementById("adminForm").addEventListener("submit", event => {
+    event.preventDefault();
+    const user = document.getElementById("adminUser").value;
+    const pass = document.getElementById("adminPass").value;
+    if (user === ADMIN_USERNAME && pass === ADMIN_PASSWORD) {
+        joinGate.classList.add("gate-hidden");
+        document.querySelector(".app").style.display = "block";
+    } else {
+        alert("Incorrect admin username or password.");
+    }
+});
+document.querySelector(".app").style.display = "none";
+
 /* ELEMENTS */
 
 const participantForm = document.getElementById("participantForm");
@@ -619,6 +698,8 @@ const toast = document.getElementById("toast");
 /* DATA */
 
 const STORAGE_KEY = "wpv_giveaway_participants_v1";
+const ADMIN_USERNAME = "FuxTheGanda";
+const ADMIN_PASSWORD = "FuxTheGanda";
 
 let participants = [];
 
@@ -896,24 +977,20 @@ function spinRoulette() {
 
     });
 
-    const itemHeight = 49;
-    const totalHeight = (sequence.length - 1) * itemHeight;
-
     rouletteTrack.style.transition = "none";
     rouletteTrack.style.transform = "translateY(0px)";
 
     requestAnimationFrame(() => {
-
         requestAnimationFrame(() => {
+            const finalItem = rouletteTrack.lastElementChild;
+            const windowBox = document.getElementById("rouletteWindow");
+            const itemCenter = finalItem.offsetTop + finalItem.offsetHeight / 2;
+            const targetCenter = windowBox.clientHeight / 2;
+            const distance = itemCenter - targetCenter;
 
-            rouletteTrack.style.transition =
-                "transform 6s cubic-bezier(.12,.65,.15,1)";
-
-            rouletteTrack.style.transform =
-                `translateY(-${totalHeight}px)`;
-
+            rouletteTrack.style.transition = "transform 6s cubic-bezier(.12,.65,.15,1)";
+            rouletteTrack.style.transform = `translateY(-${distance}px)`;
         });
-
     });
 
     /*
