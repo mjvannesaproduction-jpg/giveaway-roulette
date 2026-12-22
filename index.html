@@ -5,410 +5,981 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Giveaway Roulette</title>
-<link href="https://fonts.cdnfonts.com/css/glacial-indifference" rel="stylesheet">
+
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{min-height:100vh;background:#050505;color:white;font-family:'Glacial Indifference',sans-serif;overflow-x:hidden}
-button,input{font:inherit}
-button{cursor:pointer}
-#star-background{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.falling-star{position:absolute;top:-20px;background:white;border-radius:50%;box-shadow:0 0 8px white;animation:starFall linear infinite}
-@keyframes starFall{from{transform:translate(0,-20px);opacity:0}10%{opacity:.9}90%{opacity:.7}to{transform:translate(75px,110vh);opacity:0}}
-.app{position:relative;z-index:1;width:min(1050px,94%);margin:auto;padding:45px 0 65px}
-header{text-align:center;margin-bottom:35px}
-header h1{font-size:clamp(29px,5vw,45px);font-weight:400;letter-spacing:-1.5px}
-header p{color:#999;font-size:12px;margin-top:8px;font-style:italic}
-.main-layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.panel{border:1px solid rgba(255,255,255,.13);border-radius:27px;padding:27px;background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.025) 65%);backdrop-filter:blur(25px);box-shadow:0 20px 65px rgba(0,0,0,.4),inset 0 1px rgba(255,255,255,.12)}
-.section-heading{font-size:20px;font-weight:400;margin-bottom:7px}
-.section-description{font-size:11px;color:#888;margin-bottom:23px}
-.input-row{display:flex;gap:9px}
-input{min-width:0;flex:1;padding:15px;border:1px solid rgba(255,255,255,.13);background:rgba(0,0,0,.5);color:white;border-radius:13px;outline:none;font-size:13px}
-input:focus{border-color:white}
-input::placeholder{color:#666}
-.add-button{width:50px;border:0;border-radius:13px;background:white;color:black;font-size:23px}
-.participant-count{display:flex;justify-content:space-between;color:#888;font-size:11px;margin:24px 0 12px}
-.participant-list{height:285px;overflow-y:auto;padding-right:5px}
-.participant{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 13px;margin-bottom:8px;border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.035);border-radius:12px}
-.participant-name{font-size:13px;overflow-wrap:anywhere}
-.remove-button{border:0;background:transparent;color:#999;font-size:19px;padding:0 5px}
-.empty-list{text-align:center;padding:65px 10px;color:#666;font-size:12px}
-.roulette-panel{text-align:center}
-.roulette-label{color:#999;font-size:11px;letter-spacing:2px;margin-bottom:20px}
-.roulette-window{height:220px;position:relative;overflow:hidden;border-radius:20px;border:1px solid rgba(255,255,255,.17);background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;margin-bottom:23px}
-.roulette-window:before,.roulette-window:after{content:"";position:absolute;left:0;right:0;height:65px;z-index:2;pointer-events:none}
-.roulette-window:before{top:0;background:linear-gradient(#050505,transparent)}
-.roulette-window:after{bottom:0;background:linear-gradient(transparent,#050505)}
-.roulette-track{width:100%;display:flex;flex-direction:column;align-items:center;gap:17px;will-change:transform}
-.roulette-name{font-size:23px;color:#777;min-height:32px;overflow-wrap:anywhere;padding:0 15px;text-align:center}
-.roulette-name.selected{color:white;font-size:29px;text-shadow:0 0 25px rgba(255,255,255,.5)}
-.roulette-line{position:absolute;left:10%;right:10%;height:1px;background:rgba(255,255,255,.25);z-index:3}
-.roulette-line.top{top:50px}.roulette-line.bottom{bottom:50px}
-.spin-button{width:100%;padding:17px;border:0;border-radius:30px;background:white;color:black;font-size:14px;transition:.3s}
-.spin-button:disabled{opacity:.35;cursor:not-allowed}
-.roulette-status{color:#888;font-size:11px;margin-top:17px;min-height:16px}
-.clear-button{width:100%;margin-top:10px;padding:12px;border:1px solid rgba(255,255,255,.13);background:transparent;color:#999;border-radius:20px;font-size:11px}
-.winner-overlay{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.83);backdrop-filter:blur(15px)}
-.winner-overlay.show{display:flex;animation:fadeIn .5s ease}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-.winner-card{width:min(420px,100%);padding:40px 25px;text-align:center;border:1px solid rgba(255,255,255,.25);border-radius:30px;background:linear-gradient(145deg,#242424,#080808);box-shadow:0 25px 100px rgba(255,255,255,.08)}
-.winner-icon{font-size:37px;margin-bottom:15px}
-.winner-card h2{font-size:30px;font-weight:400}
-.winner-card p{color:#999;font-size:12px;margin:10px 0 20px}
-#winnerName{font-size:29px;overflow-wrap:anywhere;padding:12px 0 22px}
-.winner-actions{display:flex;gap:9px}
-.winner-actions button{flex:1;padding:13px;border-radius:25px;border:1px solid rgba(255,255,255,.13);background:white;color:black;font-size:12px}
-.winner-actions .secondary{color:white;background:transparent}
-footer{text-align:center;color:#666;font-size:10px;margin-top:30px;font-style:italic}
-.toast{position:fixed;z-index:20;left:50%;bottom:25px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#222;border:1px solid rgba(255,255,255,.13);padding:13px 22px;border-radius:30px;font-size:12px;transition:.3s;white-space:nowrap}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-#joinGate{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.75);backdrop-filter:blur(20px)}
-.gate-card{width:min(430px,100%);padding:32px;border:1px solid rgba(255,255,255,.15);border-radius:27px;background:linear-gradient(145deg,#242424,#080808);box-shadow:0 25px 90px #000;text-align:center}
-.gate-card h2{font-size:27px;font-weight:400;margin-bottom:8px}
-.gate-card p{color:#999;font-size:12px;margin-bottom:22px}
-.gate-card input{display:block;width:100%;margin:9px 0}
-.gate-action{width:100%;padding:14px;border:0;border-radius:25px;background:#fff;color:#000;margin-top:10px}
-.gate-secondary{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.13)}
-.gate-hidden{display:none!important}
-.gate-note{font-size:11px;color:#777;margin-top:15px;line-height:1.5}
-@media(max-width:750px){.main-layout{grid-template-columns:1fr}.app{padding-top:30px}.panel{padding:22px}.participant-list{height:220px}.roulette-window{height:200px}}
+:root {
+    --bg: #070707;
+    --panel: rgba(255,255,255,0.055);
+    --border: rgba(255,255,255,0.13);
+    --white: #ffffff;
+    --muted: #999999;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 50% 0%, #242424 0%, transparent 55%),
+        #070707;
+    color: var(--white);
+    font-family: "Copperplate Gothic 32 BC",
+        "Copperplate Gothic", Copperplate, Georgia, serif;
+    overflow-x: hidden;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    opacity: 0;
+    box-shadow: 0 0 8px white;
+    animation: falling linear infinite;
+}
+
+@keyframes falling {
+    0% {
+        transform: translate3d(0,-15vh,0) rotate(20deg);
+        opacity: 0;
+    }
+    10% { opacity: .8; }
+    90% { opacity: .7; }
+    100% {
+        transform: translate3d(-120px,115vh,0) rotate(20deg);
+        opacity: 0;
+    }
+}
+
+.app {
+    position: relative;
+    z-index: 1;
+    width: min(1100px, 92%);
+    margin: auto;
+    padding: 45px 0 35px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 35px;
+    animation: fadeDown .8s ease both;
+}
+
+.logo {
+    font-size: clamp(25px, 5vw, 43px);
+    letter-spacing: 5px;
+    font-weight: normal;
+}
+
+.subtitle {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-top: 12px;
+}
+
+.version {
+    color: #777;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 10px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    padding: 28px;
+    box-shadow: 0 15px 55px rgba(0,0,0,.25);
+}
+
+.screen {
+    display: none;
+    animation: screenIn .55s ease both;
+}
+
+.screen.active {
+    display: block;
+}
+
+@keyframes screenIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+        filter: blur(5px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+    font-size: 19px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+    letter-spacing: .5px;
+    margin-bottom: 24px;
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+.field label {
+    display: block;
+    color: #aaa;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-bottom: 9px;
+}
+
+input {
+    width: 100%;
+    padding: 15px 16px;
+    background: rgba(0,0,0,.4);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    outline: none;
+    color: white;
+    font-size: 12px;
+    transition: .25s;
+}
+
+input:focus {
+    border-color: rgba(255,255,255,.65);
+    box-shadow: 0 0 18px rgba(255,255,255,.08);
+}
+
+input::placeholder {
+    color: #666;
+}
+
+.btn {
+    width: 100%;
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 12px;
+    background: white;
+    color: #080808;
+    padding: 15px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #dedede;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(255,255,255,.12);
+}
+
+.btn:active {
+    transform: scale(.97);
+}
+
+.btn.secondary {
+    background: transparent;
+    color: white;
+    border-color: var(--border);
+}
+
+.btn.secondary:hover {
+    background: rgba(255,255,255,.1);
+}
+
+.small-btn {
+    padding: 9px 12px;
+    border-radius: 9px;
+    background: rgba(255,255,255,.08);
+    border: 1px solid var(--border);
+    color: white;
+    font-size: 10px;
+    transition: .2s;
+}
+
+.small-btn:hover {
+    background: rgba(255,255,255,.2);
+}
+
+.notice {
+    min-height: 18px;
+    color: #ccc;
+    font-size: 10px;
+    line-height: 1.6;
+    margin-top: 14px;
+    text-align: center;
+}
+
+.center-panel {
+    width: min(440px, 100%);
+    margin: auto;
+}
+
+.topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.topline .small-btn {
+    width: auto;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.participant-list {
+    max-height: 280px;
+    overflow-y: auto;
+    margin-top: 15px;
+    padding-right: 5px;
+}
+
+.participant {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    font-size: 11px;
+    animation: screenIn .3s ease both;
+}
+
+.participant button {
+    color: #aaa;
+    background: none;
+    border: none;
+    font-size: 16px;
+    padding: 3px 8px;
+}
+
+.participant button:hover {
+    color: white;
+}
+
+.count {
+    color: #aaa;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.roulette-panel {
+    text-align: center;
+}
+
+.roulette-window {
+    position: relative;
+    height: 190px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    background: rgba(0,0,0,.38);
+    margin: 24px 0;
+}
+
+.roulette-window::before,
+.roulette-window::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 55px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.roulette-window::before {
+    top: 0;
+    background: linear-gradient(to bottom, #101010, transparent);
+}
+
+.roulette-window::after {
+    bottom: 0;
+    background: linear-gradient(to top, #101010, transparent);
+}
+
+.roulette-marker {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 48px;
+    transform: translateY(-50%);
+    border-top: 1px solid rgba(255,255,255,.55);
+    border-bottom: 1px solid rgba(255,255,255,.55);
+    z-index: 3;
+    pointer-events: none;
+}
+
+.roulette-track {
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    transform: translateY(0);
+    will-change: transform;
+}
+
+.roulette-item {
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: #aaa;
+    white-space: nowrap;
+    padding: 0 15px;
+}
+
+.roulette-item.winner-item {
+    color: white;
+    font-size: 15px;
+}
+
+.roulette-count {
+    color: #999;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 15px;
+}
+
+.roulette-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.admin-tag {
+    color: #aaa;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+footer {
+    text-align: center;
+    color: #777;
+    font-size: 10px;
+    font-style: italic;
+    margin-top: 35px;
+    letter-spacing: 1px;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0,0,0,.78);
+    backdrop-filter: blur(12px);
+}
+
+.modal.show {
+    display: flex;
+    animation: screenIn .3s ease both;
+}
+
+.winner-card {
+    width: min(420px, 100%);
+    text-align: center;
+    background: #111;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 24px;
+    padding: 38px 25px;
+    box-shadow: 0 20px 80px rgba(0,0,0,.7);
+    animation: winnerPop .5s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes winnerPop {
+    from { opacity: 0; transform: scale(.75); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.winner-label {
+    color: #aaa;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.winner-name {
+    font-size: clamp(22px, 5vw, 34px);
+    overflow-wrap: anywhere;
+    margin-bottom: 25px;
+}
+
+.winner-actions {
+    display: grid;
+    gap: 10px;
+}
+
+@media(max-width: 750px) {
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .app {
+        padding-top: 30px;
+    }
+
+    .panel {
+        padding: 21px;
+    }
+
+    .logo {
+        letter-spacing: 3px;
+    }
+}
+
+@media(max-width: 380px) {
+    .roulette-buttons {
+        grid-template-columns: 1fr;
+    }
+}
 </style>
 </head>
+
 <body>
 
-<div id="star-background"></div>
+<div id="stars"></div>
 
-<div id="joinGate">
-<section class="gate-card" id="joinCard">
-<h2>Join the Giveaway</h2>
-<p>Enter your Discord details to register.</p>
-<form id="joinForm">
-<input id="discordUser" placeholder="Discord user" maxlength="40" required>
-<input id="discordId" placeholder="Discord ID" maxlength="30" required>
-<button class="gate-action" type="submit">JOIN GIVEAWAY</button>
-</form>
-<button class="gate-action gate-secondary" id="showAdminLogin">Admin Login</button>
-<div class="gate-note">Welcome to the giveaway registration.</div>
-</section>
+<div class="app">
 
-<section class="gate-card gate-hidden" id="adminCard">
-<h2>Admin Login</h2>
-<p>Sign in to open the giveaway roulette.</p>
-<form id="adminForm">
-<input id="adminUser" placeholder="Username" autocomplete="username" required>
-<input id="adminPass" type="password" placeholder="Password" autocomplete="current-password" required>
-<button class="gate-action" type="submit">LOG IN</button>
-</form>
-<button class="gate-action gate-secondary" id="backToJoin">Back</button>
-<div class="gate-note">Fan giveaway login gate only. Not secure authentication.</div>
-</section>
-</div>
-
-<div class="app" style="display:none">
 <header>
-<h1>Giveaway Roulette.</h1>
-<p>Worldwide Pageant Votings · Random Winner Selection</p>
+    <div class="logo">GIVEAWAY ROULETTE</div>
+    <div class="subtitle">THE OFFICIAL DRAWING EXPERIENCE</div>
+    <div class="version">VERSION 1.0.0</div>
 </header>
 
-<main class="main-layout">
-<section class="panel">
-<h2 class="section-heading">Participants</h2>
-<p class="section-description">Manage giveaway participants.</p>
-<form class="input-row" id="participantForm">
-<input id="participantInput" placeholder="Enter participant name..." maxlength="80" required>
-<button class="add-button" type="submit">+</button>
-</form>
-<div class="participant-count">
-<span>REGISTERED PARTICIPANTS</span>
-<span id="participantCount">0</span>
-</div>
-<div class="participant-list" id="participantList"></div>
-<button class="clear-button" id="clearButton">Clear All Participants</button>
+<!-- JOIN SCREEN -->
+<section id="joinScreen" class="screen active">
+    <div class="panel center-panel">
+        <h2 class="section-title">Welcome</h2>
+        <p class="description">
+            Enter your Discord details to continue to the giveaway portal.
+        </p>
+
+        <form id="joinForm">
+            <div class="field">
+                <label>DISCORD USER</label>
+                <input id="discordUser" type="text"
+                    placeholder="Enter your Discord username"
+                    maxlength="50" required>
+            </div>
+
+            <div class="field">
+                <label>DISCORD ID</label>
+                <input id="discordId" type="text"
+                    placeholder="Enter your Discord ID"
+                    maxlength="30" required>
+            </div>
+
+            <button class="btn" type="submit">JOIN</button>
+        </form>
+
+        <div id="joinMessage" class="notice"></div>
+    </div>
 </section>
 
-<section class="panel roulette-panel">
-<h2 class="section-heading">Giveaway Roulette</h2>
-<p class="section-description">Let the roulette decide your lucky winner.</p>
-<div class="roulette-label">WINNER SELECTION</div>
-<div class="roulette-window" id="rouletteWindow">
-<div class="roulette-line top"></div>
-<div class="roulette-line bottom"></div>
-<div class="roulette-track" id="rouletteTrack">
-<div class="roulette-name">READY</div>
-</div>
-</div>
-<button class="spin-button" id="spinButton">SPIN THE ROULETTE</button>
-<p class="roulette-status" id="rouletteStatus">Waiting for participants...</p>
+<!-- ADMIN LOGIN -->
+<section id="adminScreen" class="screen">
+    <div class="panel center-panel">
+        <h2 class="section-title">Administrator Access</h2>
+        <p class="description">
+            The roulette is currently restricted. Administrator login is required.
+        </p>
+
+        <form id="adminForm">
+            <div class="field">
+                <label>USERNAME</label>
+                <input id="adminUsername" type="text"
+                    placeholder="Administrator username" required>
+            </div>
+
+            <div class="field">
+                <label>PASSWORD</label>
+                <input id="adminPassword" type="password"
+                    placeholder="Administrator password" required>
+            </div>
+
+            <button class="btn" type="submit">ACCESS ROULETTE</button>
+        </form>
+
+        <button class="btn secondary" id="backToJoin"
+            style="margin-top:12px">BACK</button>
+
+        <div id="adminMessage" class="notice"></div>
+    </div>
 </section>
-</main>
-<footer>WORLDWIDE PAGEANT VOTINGS · V.0.0.1<br>Made by, Fushiangggg</footer>
+
+<!-- ROULETTE DASHBOARD -->
+<section id="rouletteScreen" class="screen">
+
+    <div class="topline">
+        <div>
+            <div class="section-title">Giveaway Dashboard</div>
+            <div class="admin-tag">ADMINISTRATOR MODE</div>
+        </div>
+        <button class="small-btn" id="logoutBtn">LOG OUT</button>
+    </div>
+
+    <div class="dashboard">
+
+        <div class="panel">
+            <h2 class="section-title">Participants</h2>
+            <p class="description">
+                Manage the entries before starting the giveaway.
+            </p>
+
+            <div class="field">
+                <label>PARTICIPANT NAME</label>
+                <input id="participantInput" type="text"
+                    placeholder="Enter participant name" maxlength="60">
+            </div>
+
+            <button class="btn" id="addParticipant">ADD PARTICIPANT</button>
+
+            <div class="topline" style="margin-top:24px;margin-bottom:0">
+                <span class="count">PARTICIPANT LIST</span>
+                <span class="count" id="participantCount">0 ENTRIES</span>
+            </div>
+
+            <div class="participant-list" id="participantList"></div>
+
+            <button class="btn secondary" id="clearParticipants"
+                style="margin-top:15px">CLEAR ALL</button>
+        </div>
+
+        <div class="panel roulette-panel">
+            <h2 class="section-title">The Roulette</h2>
+            <p class="description">
+                Ready to discover your lucky winner?
+            </p>
+
+            <div class="roulette-window" id="rouletteWindow">
+                <div class="roulette-marker"></div>
+                <div class="roulette-track" id="rouletteTrack">
+                    <div class="roulette-item">WAITING FOR ENTRIES</div>
+                </div>
+            </div>
+
+            <div class="roulette-count" id="rouletteStatus">
+                0 PARTICIPANTS
+            </div>
+
+            <div class="roulette-buttons" style="margin-top:24px">
+                <button class="btn full-width" id="spinBtn">PICK WINNER</button>
+                <button class="btn secondary" id="resetRoulette">RESET DISPLAY</button>
+                <button class="btn secondary" id="openAdminInfo">ADMIN INFO</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer>Made by, Fushianggg</footer>
+
 </div>
 
-<div class="winner-overlay" id="winnerOverlay">
-<div class="winner-card">
-<div class="winner-icon">✦</div>
-<h2>Congratulations!</h2>
-<p>Our lucky giveaway winner is...</p>
-<div id="winnerName"></div>
-<div class="winner-actions">
-<button id="closeWinner">Close</button>
-<button class="secondary" id="copyWinner">Copy Name</button>
-</div>
-</div>
+<!-- WINNER MODAL -->
+<div class="modal" id="winnerModal">
+    <div class="winner-card">
+        <div class="winner-label">CONGRATULATIONS</div>
+        <div class="winner-name" id="winnerName">Winner</div>
+
+        <div class="winner-actions">
+            <button class="btn" id="copyWinner">COPY WINNER</button>
+            <button class="btn secondary" id="closeWinner">CLOSE</button>
+        </div>
+    </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<!-- ADMIN INFO MODAL -->
+<div class="modal" id="infoModal">
+    <div class="winner-card">
+        <div class="winner-label">SESSION INFORMATION</div>
+        <div class="winner-name" style="font-size:18px">Administrator</div>
+        <p class="description" id="adminDetails"></p>
+        <button class="btn secondary" id="closeInfo">CLOSE</button>
+    </div>
+</div>
 
 <script>
-const STORAGE_KEY = "wpv_giveaway_participants_v2";
+/* FALLING STARS */
+const starsContainer = document.getElementById("stars");
+
+for (let i = 0; i < 65; i++) {
+    const star = document.createElement("span");
+    star.className = "star";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.animationDuration = (5 + Math.random() * 10) + "s";
+    star.style.animationDelay = (Math.random() * 10) + "s";
+    star.style.width = star.style.height =
+        (1 + Math.random() * 2) + "px";
+    starsContainer.appendChild(star);
+}
+
+/* SCREEN NAVIGATION */
+function showScreen(id) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+}
+
+/* JOIN FORM */
+let currentUser = null;
+
+document.getElementById("joinForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const username = document.getElementById("discordUser").value.trim();
+    const discordId = document.getElementById("discordId").value.trim();
+
+    if (!username || !discordId) {
+        document.getElementById("joinMessage").textContent =
+            "Please complete both fields.";
+        return;
+    }
+
+    currentUser = { username, discordId };
+
+    document.getElementById("joinMessage").textContent =
+        "Successfully joined. Please continue.";
+
+    showScreen("adminScreen");
+});
+
+/* ADMIN LOGIN
+   This is a casual client-side gate, not secure authentication.
+*/
 const ADMIN_USERNAME = "FuxTheGanda";
 const ADMIN_PASSWORD = "FuxTheGanda";
 
-const $ = id => document.getElementById(id);
+let isAdmin = false;
 
+document.getElementById("adminForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const username = document.getElementById("adminUsername").value.trim();
+    const password = document.getElementById("adminPassword").value;
+
+    if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+        isAdmin = true;
+        document.getElementById("adminMessage").textContent = "";
+        showScreen("rouletteScreen");
+        renderParticipants();
+    } else {
+        document.getElementById("adminMessage").textContent =
+            "Incorrect username or password.";
+    }
+});
+
+document.getElementById("backToJoin").addEventListener("click", () => {
+    showScreen("joinScreen");
+});
+
+document.getElementById("logoutBtn").addEventListener("click", () => {
+    isAdmin = false;
+    document.getElementById("adminUsername").value = "";
+    document.getElementById("adminPassword").value = "";
+    showScreen("adminScreen");
+});
+
+/* PARTICIPANTS */
 let participants = [];
-let isSpinning = false;
-let lastWinner = "";
-let toastTimer;
 
 try {
-const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-if (Array.isArray(saved)) participants = saved.filter(x => typeof x === "string");
-} catch {}
-
-function showToast(message) {
-$("toast").textContent = message;
-$("toast").classList.add("show");
-clearTimeout(toastTimer);
-toastTimer = setTimeout(() => $("toast").classList.remove("show"),2500);
+    const saved = JSON.parse(localStorage.getItem("giveawayParticipants") || "[]");
+    if (Array.isArray(saved)) participants = saved.filter(x => typeof x === "string");
+} catch (error) {
+    participants = [];
 }
 
-for(let i=0;i<75;i++){
-const star=document.createElement("span");
-star.className="falling-star";
-const size=Math.random()*2+1;
-star.style.left=Math.random()*100+"%";
-star.style.width=size+"px";
-star.style.height=size+"px";
-star.style.animationDuration=(5+Math.random()*12)+"s";
-star.style.animationDelay=(Math.random()*-17)+"s";
-$("star-background").appendChild(star);
+function saveParticipants() {
+    localStorage.setItem("giveawayParticipants", JSON.stringify(participants));
 }
 
-$("showAdminLogin").onclick=()=>{
-$("joinCard").classList.add("gate-hidden");
-$("adminCard").classList.remove("gate-hidden");
-};
+function renderParticipants() {
+    const list = document.getElementById("participantList");
+    list.innerHTML = "";
 
-$("backToJoin").onclick=()=>{
-$("adminCard").classList.add("gate-hidden");
-$("joinCard").classList.remove("gate-hidden");
-};
+    participants.forEach((name, index) => {
+        const row = document.createElement("div");
+        row.className = "participant";
 
-$("joinForm").addEventListener("submit",event=>{
-event.preventDefault();
-const user=$("discordUser").value.trim();
-const id=$("discordId").value.trim();
-if(!user||!id)return;
+        const text = document.createElement("span");
+        text.textContent = name;
 
-const entry=user+" (Discord ID: "+id+")";
-if(participants.some(x=>x.toLowerCase()===entry.toLowerCase())){
-showToast("You have already joined.");
-return;
+        const remove = document.createElement("button");
+        remove.type = "button";
+        remove.textContent = "×";
+        remove.title = "Remove participant";
+
+        remove.addEventListener("click", () => {
+            if (isSpinning) return;
+            participants.splice(index, 1);
+            saveParticipants();
+            renderParticipants();
+            resetTrack();
+        });
+
+        row.appendChild(text);
+        row.appendChild(remove);
+        list.appendChild(row);
+    });
+
+    document.getElementById("participantCount").textContent =
+        participants.length + (participants.length === 1 ? " ENTRY" : " ENTRIES");
+
+    document.getElementById("rouletteStatus").textContent =
+        participants.length + " PARTICIPANTS";
 }
-participants.push(entry);
-saveParticipants();
-$("joinForm").reset();
-showToast("Your entry has been saved!");
+
+document.getElementById("addParticipant").addEventListener("click", addParticipant);
+
+document.getElementById("participantInput").addEventListener("keydown", e => {
+    if (e.key === "Enter") addParticipant();
 });
 
-$("adminForm").addEventListener("submit",event=>{
-event.preventDefault();
-if($("adminUser").value===ADMIN_USERNAME && $("adminPass").value===ADMIN_PASSWORD){
-$("joinGate").classList.add("gate-hidden");
-document.querySelector(".app").style.display="block";
+function addParticipant() {
+    if (!isAdmin || isSpinning) return;
+
+    const input = document.getElementById("participantInput");
+    const name = input.value.trim();
+
+    if (!name) return;
+
+    participants.push(name);
+    input.value = "";
+
+    saveParticipants();
+    renderParticipants();
+    resetTrack();
+}
+
+document.getElementById("clearParticipants").addEventListener("click", () => {
+    if (!isAdmin || isSpinning) return;
+
+    if (!confirm("Are you sure you want to clear all participants?")) return;
+
+    participants = [];
+    saveParticipants();
+    renderParticipants();
+    resetTrack();
+});
+
+/* ROULETTE */
+const rouletteTrack = document.getElementById("rouletteTrack");
+const rouletteWindow = document.getElementById("rouletteWindow");
+
+let isSpinning = false;
+let lastWinner = "";
+
+function resetTrack() {
+    rouletteTrack.style.transition = "none";
+    rouletteTrack.style.transform = "translateY(0)";
+    rouletteTrack.innerHTML = "";
+
+    if (participants.length === 0) {
+        const item = document.createElement("div");
+        item.className = "roulette-item";
+        item.textContent = "WAITING FOR ENTRIES";
+        rouletteTrack.appendChild(item);
+        return;
+    }
+
+    participants.forEach(name => {
+        const item = document.createElement("div");
+        item.className = "roulette-item";
+        item.textContent = name;
+        rouletteTrack.appendChild(item);
+    });
+}
+
+function secureRandomIndex(max) {
+    const array = new Uint32Array(1);
+    const limit = Math.floor(0x100000000 / max) * max;
+
+    let value;
+    do {
+        crypto.getRandomValues(array);
+        value = array[0];
+    } while (value >= limit);
+
+    return value % max;
+}
+
+function spinRoulette() {
+    if (!isAdmin || isSpinning) return;
+
+    if (participants.length < 1) {
+        alert("Please add at least one participant first.");
+        return;
+    }
+
+    isSpinning = true;
+    document.getElementById("spinBtn").disabled = true;
+    document.getElementById("spinBtn").textContent = "DRAWING...";
+
+    const winnerIndex = secureRandomIndex(participants.length);
+    const winner = participants[winnerIndex];
+
+    const rounds = 9;
+    const sequence = [];
+
+    for (let i = 0; i < rounds * participants.length; i++) {
+        sequence.push(participants[i % participants.length]);
+    }
+
+    sequence.push(winner);
+
+    rouletteTrack.innerHTML = "";
+
+    sequence.forEach((name, index) => {
+        const item = document.createElement("div");
+        item.className = "roulette-item";
+        item.textContent = name;
+
+        if (index === sequence.length - 1) {
+            item.classList.add("winner-item");
+        }
+
+        rouletteTrack.appendChild(item);
+    });
+
+    rouletteTrack.style.transition = "none";
+    rouletteTrack.style.transform = "translateY(0px)";
+
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            const finalItem = rouletteTrack.lastElementChild;
+
+            /* Measure the actual final item center.
+               This keeps the winner aligned even on different screen sizes. */
+            const itemCenter = finalItem.offsetTop + finalItem.offsetHeight / 2;
+            const windowCenter = rouletteWindow.clientHeight / 2;
+            const distance = itemCenter - windowCenter;
+
+            rouletteTrack.style.transition =
+                "transform 7s cubic-bezier(.12,.78,.12,1)";
+
+            rouletteTrack.style.transform =
+                `translateY(-${distance}px)`;
+
+            setTimeout(() => {
+                isSpinning = false;
+                lastWinner = winner;
+
+                document.getElementById("spinBtn").disabled = false;
+                document.getElementById("spinBtn").textContent = "PICK WINNER";
+
+                document.getElementById("winnerName").textContent = winner;
+                document.getElementById("winnerModal").classList.add("show");
+                document.getElementById("rouletteStatus").textContent =
+                    "DRAW COMPLETED";
+            }, 7200);
+        });
+    });
+}
+
+document.getElementById("spinBtn").addEventListener("click", spinRoulette);
+
+document.getElementById("resetRoulette").addEventListener("click", () => {
+    if (!isAdmin || isSpinning) return;
+    resetTrack();
+    document.getElementById("rouletteStatus").textContent =
+        participants.length + " PARTICIPANTS";
+});
+
+document.getElementById("closeWinner").addEventListener("click", () => {
+    document.getElementById("winnerModal").classList.remove("show");
+});
+
+document.getElementById("copyWinner").addEventListener("click", async () => {
+    if (!lastWinner) return;
+
+    try {
+        await navigator.clipboard.writeText(lastWinner);
+        document.getElementById("copyWinner").textContent = "COPIED!";
+        setTimeout(() => {
+            document.getElementById("copyWinner").textContent = "COPY WINNER";
+        }, 1500);
+    } catch (error) {
+        alert("Unable to copy. Please copy the winner's name manually.");
+    }
+});
+
+/* ADMIN INFORMATION */
+document.getElementById("openAdminInfo").addEventListener("click", () => {
+    if (!isAdmin) return;
+
+    const user = currentUser ? currentUser.username : "Not provided";
+
+    document.getElementById("adminDetails").textContent =
+        "Logged in as administrator. Discord user: " + user;
+
+    document.getElementById("infoModal").classList.add("show");
+});
+
+document.getElementById("closeInfo").addEventListener("click", () => {
+    document.getElementById("infoModal").classList.remove("show");
+});
+
+/* INITIALIZE */
 renderParticipants();
-}else{
-showToast("Incorrect admin details.");
-}
-});
-
-function saveParticipants(){
-localStorage.setItem(STORAGE_KEY,JSON.stringify(participants));
-}
-
-function renderParticipants(){
-$("participantList").innerHTML="";
-$("participantCount").textContent=participants.length;
-
-if(!participants.length){
-$("participantList").innerHTML='<div class="empty-list">No participants added yet.</div>';
-updateRoulette();
-return;
-}
-
-participants.forEach((name,index)=>{
-const item=document.createElement("div");
-item.className="participant";
-
-const label=document.createElement("span");
-label.className="participant-name";
-label.textContent=name;
-
-const remove=document.createElement("button");
-remove.className="remove-button";
-remove.textContent="×";
-remove.onclick=()=>{
-if(isSpinning)return;
-participants.splice(index,1);
-saveParticipants();
-renderParticipants();
-showToast("Participant removed.");
-};
-
-item.append(label,remove);
-$("participantList").appendChild(item);
-});
-updateRoulette();
-}
-
-$("participantForm").addEventListener("submit",event=>{
-event.preventDefault();
-if(isSpinning)return;
-const name=$("participantInput").value.trim();
-if(!name)return;
-if(participants.some(x=>x.toLowerCase()===name.toLowerCase())){
-showToast("Participant already exists.");
-return;
-}
-participants.push(name);
-saveParticipants();
-renderParticipants();
-$("participantInput").value="";
-showToast("Participant added.");
-});
-
-$("clearButton").onclick=()=>{
-if(isSpinning)return;
-if(!participants.length)return showToast("List is already empty.");
-if(!confirm("Clear all participants?"))return;
-participants=[];
-saveParticipants();
-renderParticipants();
-$("rouletteStatus").textContent="Waiting for participants...";
-showToast("Participant list cleared.");
-};
-
-function updateRoulette(){
-if(isSpinning)return;
-const track=$("rouletteTrack");
-track.style.transition="none";
-track.style.transform="translateY(0)";
-track.innerHTML="";
-const names=participants.length?participants.slice(0,5):["READY"];
-names.forEach(name=>{
-const el=document.createElement("div");
-el.className="roulette-name";
-el.textContent=name;
-track.appendChild(el);
-});
-}
-
-function secureRandomIndex(max){
-if(window.crypto?.getRandomValues){
-const array=new Uint32Array(1);
-const limit=Math.floor(4294967296/max)*max;
-let value;
-do{
-crypto.getRandomValues(array);
-value=array[0];
-}while(value>=limit);
-return value%max;
-}
-return Math.floor(Math.random()*max);
-}
-
-function spinRoulette(){
-if(isSpinning)return;
-if(participants.length<2){
-showToast("Add at least 2 participants to spin.");
-return;
-}
-
-isSpinning=true;
-$("spinButton").disabled=true;
-$("spinButton").textContent="ROULETTE SPINNING...";
-$("clearButton").disabled=true;
-$("participantInput").disabled=true;
-$("rouletteStatus").textContent="Selecting a lucky winner...";
-
-const winner=participants[secureRandomIndex(participants.length)];
-const sequence=[];
-const rounds=12;
-
-for(let i=0;i<rounds*participants.length;i++){
-sequence.push(participants[i%participants.length]);
-}
-sequence.push(winner);
-
-const track=$("rouletteTrack");
-track.innerHTML="";
-
-sequence.forEach((name,index)=>{
-const el=document.createElement("div");
-el.className="roulette-name";
-el.textContent=name;
-if(index===sequence.length-1)el.classList.add("selected");
-track.appendChild(el);
-});
-
-track.style.transition="none";
-track.style.transform="translateY(0px)";
-
-requestAnimationFrame(()=>{
-requestAnimationFrame(()=>{
-const finalItem=track.lastElementChild;
-const windowBox=$("rouletteWindow");
-const itemCenter=finalItem.offsetTop+finalItem.offsetHeight/2;
-const targetCenter=windowBox.clientHeight/2;
-const distance=itemCenter-targetCenter;
-
-track.style.transition="transform 6s cubic-bezier(.12,.65,.15,1)";
-track.style.transform=`translateY(-${distance}px)`;
-});
-});
-
-setTimeout(()=>$("rouletteStatus").textContent="Almost there...",3500);
-
-setTimeout(()=>{
-isSpinning=false;
-lastWinner=winner;
-$("spinButton").disabled=false;
-$("spinButton").textContent="SPIN AGAIN";
-$("clearButton").disabled=false;
-$("participantInput").disabled=false;
-$("rouletteStatus").textContent="Winner successfully selected!";
-$("winnerName").textContent=winner;
-$("winnerOverlay").classList.add("show");
-showToast("We have a winner!");
-},6200);
-}
-
-$("spinButton").onclick=spinRoulette;
-$("closeWinner").onclick=()=>$("winnerOverlay").classList.remove("show");
-$("winnerOverlay").onclick=event=>{
-if(event.target===$("winnerOverlay"))$("winnerOverlay").classList.remove("show");
-};
-$("copyWinner").onclick=async()=>{
-if(!lastWinner)return;
-try{
-await navigator.clipboard.writeText(lastWinner);
-showToast("Winner name copied!");
-}catch{
-showToast("Unable to copy. Copy manually.");
-}
-};
-
+resetTrack();
 </script>
+
 </body>
 </html>
