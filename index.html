@@ -60,8 +60,19 @@ button {
     background: white;
     border-radius: 50%;
     opacity: .65;
-    box-shadow: 0 0 8px white;
+    box-shadow: 0 0 8px 2px rgba(255,255,255,.75), 0 0 22px rgba(255,255,255,.35);
     animation: falling linear infinite;
+}
+.star::after {
+    content: "";
+    position: absolute;
+    top: -34px;
+    left: 0;
+    width: 1px;
+    height: 38px;
+    background: linear-gradient(to top, transparent, rgba(255,255,255,.65));
+    transform: rotate(12deg);
+    transform-origin: bottom;
 }
 
 @keyframes falling {
@@ -131,8 +142,9 @@ header {
 /* Panels */
 
 .panel {
-    background: rgba(17,17,17,.88);
-    border: 1px solid var(--line);
+    background: linear-gradient(145deg, rgba(35,35,35,.82), rgba(10,10,10,.88));
+    border: 1px solid rgba(255,255,255,.18);
+    box-shadow: 0 18px 60px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08);
     border-radius: 24px;
     padding: 24px;
     backdrop-filter: blur(20px);
@@ -182,8 +194,9 @@ header {
     height: 100%;
     border-radius: 50%;
     padding: 9px;
-    background: linear-gradient(145deg, #555, #111, #777, #171717);
-    border: 1px solid rgba(255,255,255,.3);
+    background: conic-gradient(from 20deg, #f4f4f4, #333, #888, #111, #eee, #222, #f4f4f4);
+    border: 1px solid rgba(255,255,255,.5);
+    box-shadow: 0 0 22px rgba(255,255,255,.15), 0 0 55px rgba(255,255,255,.08), inset 0 0 18px rgba(255,255,255,.18);
 }
 
 #wheelCanvas {
@@ -223,7 +236,7 @@ header {
     font-size: 11px;
     letter-spacing: 1px;
     z-index: 3;
-    box-shadow: 0 0 20px #000;
+    box-shadow: 0 0 0 5px rgba(255,255,255,.08), 0 0 24px rgba(255,255,255,.28), inset 0 2px 8px rgba(255,255,255,.12);
 }
 
 .spin-button {
@@ -235,7 +248,8 @@ header {
     background: white;
     color: black;
     font-size: 15px;
-    transition: .2s;
+    transition: .25s;
+    box-shadow: 0 8px 30px rgba(255,255,255,.15), inset 0 1px 0 rgba(255,255,255,.8);
 }
 
 .spin-button:hover:not(:disabled) {
@@ -601,6 +615,7 @@ footer {
 
             <div class="tools">
                 <button class="tool-button" id="shuffleButton">Shuffle</button>
+                <button class="tool-button" id="exportButton">Export</button>
                 <button class="tool-button" id="clearButton">Clear all</button>
             </div>
 
@@ -627,7 +642,10 @@ footer {
     <div class="winner-card">
         <p>CONGRATULATIONS</p>
         <h2 id="winnerName">Winner</h2>
-        <button id="closeWinner">Continue</button>
+        <div style="display:flex;gap:9px;justify-content:center;flex-wrap:wrap">
+            <button id="removeWinner">Remove winner</button>
+            <button id="closeWinner">Continue</button>
+        </div>
     </div>
 </div>
 
@@ -671,6 +689,8 @@ const playerInput = document.getElementById("playerInput");
 const addButton = document.getElementById("addButton");
 const shuffleButton = document.getElementById("shuffleButton");
 const clearButton = document.getElementById("clearButton");
+const exportButton = document.getElementById("exportButton");
+const removeWinnerButton = document.getElementById("removeWinner");
 
 const totalCount = document.getElementById("totalCount");
 const entryCount = document.getElementById("entryCount");
@@ -842,7 +862,7 @@ function renderParticipants() {
         entriesList.appendChild(entry);
     }
 
-    spinButton.disabled = participants.length < 2 || spinning;
+    spinButton.disabled = participants.length < 1 || spinning;
 
     drawWheel();
 }
@@ -886,7 +906,7 @@ playerInput.addEventListener("keydown", event => {
 /* Shuffle */
 
 shuffleButton.addEventListener("click", () => {
-    if (spinning || participants.length < 2) return;
+    if (spinning || participants.length < 1) return;
 
     for (let i = participants.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -896,6 +916,24 @@ shuffleButton.addEventListener("click", () => {
 
     saveParticipants();
     renderParticipants();
+});
+
+/* Export participant list */
+exportButton.addEventListener("click", () => {
+    if (!participants.length) {
+        alert("Add participants before exporting.");
+        return;
+    }
+    const csv = "Participant\\n" + participants.map(name =>
+        '"' + name.replace(/"/g, '""') + '"'
+    ).join("\\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "giveaway-participants.csv";
+    link.click();
+    URL.revokeObjectURL(url);
 });
 
 /* Clear */
@@ -922,6 +960,7 @@ function spinWheel() {
     spinning = true;
     spinButton.disabled = true;
     statusText.textContent = "Spinning";
+    spinButton.textContent = "Spinning…";
 
     const selectedIndex = Math.floor(
         Math.random() * participants.length
@@ -971,7 +1010,8 @@ function spinWheel() {
             spinning = false;
             statusText.textContent = "Finished";
 
-            spinButton.disabled = false;
+            spinButton.disabled = participants.length < 1;
+            spinButton.textContent = "Spin again";
 
             winnerName.textContent =
                 participants[selectedIndex];
@@ -986,6 +1026,18 @@ function spinWheel() {
 spinButton.addEventListener("click", spinWheel);
 
 /* Winner popup */
+removeWinnerButton.addEventListener("click", () => {
+    const picked = winnerName.textContent;
+    const index = participants.findIndex(name => name === picked);
+    if (index !== -1) {
+        participants.splice(index, 1);
+        saveParticipants();
+        renderParticipants();
+    }
+    winnerModal.classList.remove("show");
+    statusText.textContent = "Ready";
+    spinButton.textContent = "Spin the wheel";
+});
 
 document.getElementById("closeWinner").addEventListener("click", () => {
     winnerModal.classList.remove("show");
@@ -996,6 +1048,7 @@ winnerModal.addEventListener("click", event => {
     if (event.target === winnerModal) {
         winnerModal.classList.remove("show");
         statusText.textContent = "Ready";
+        spinButton.textContent = "Spin the wheel";
     }
 });
 
