@@ -8,738 +8,560 @@
 
 <style>
 :root {
-    --bg: #070707;
-    --panel: rgba(255,255,255,.055);
-    --white: #fff;
-    --muted: #999;
-    --line: rgba(255,255,255,.12);
-    --soft: rgba(255,255,255,.04);
-    --radius: 22px;
+    --bg:#070707;
+    --panel:rgba(255,255,255,.055);
+    --white:#fff;
+    --muted:#999;
+    --line:rgba(255,255,255,.12);
+    --soft:rgba(255,255,255,.04);
+    --radius:22px;
 }
 
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: "Copperplate Gothic 32 BC",
-        "Copperplate Gothic", Copperplate, Georgia, serif !important;
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:"Copperplate Gothic 32 BC","Copperplate Gothic",Copperplate,Georgia,serif!important;
 }
 
 body {
-    min-height: 100vh;
-    background:
-        radial-gradient(ellipse at 50% 0%, #242424 0%, transparent 55%),
-        #070707;
-    color: var(--white);
-    overflow-x: hidden;
+    min-height:100vh;
+    background:radial-gradient(ellipse at 50% 0%,#242424 0%,transparent 55%),#070707;
+    color:white;
+    overflow-x:hidden;
 }
 
-button, input, select, textarea {
-    font: inherit;
-}
-
-button {
-    cursor: pointer;
-}
+button,input {font:inherit}
+button {cursor:pointer}
 
 #stars {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 0;
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:0;
 }
 
 .star {
-    position: absolute;
-    width: 2px;
-    height: 2px;
-    background: white;
-    border-radius: 50%;
-    opacity: .7;
-    box-shadow: 0 0 8px white;
-    animation: falling linear infinite;
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    border-radius:50%;
+    opacity:.7;
+    box-shadow:0 0 8px white;
+    animation:falling linear infinite;
 }
 
 @keyframes falling {
-    from {
-        transform: translateY(-30px) translateX(0);
-        opacity: 0;
-    }
-    15% { opacity: .8; }
-    to {
-        transform: translateY(110vh) translateX(80px);
-        opacity: 0;
-    }
+    from {transform:translateY(-30px) translateX(0);opacity:0}
+    15% {opacity:.8}
+    to {transform:translateY(110vh) translateX(80px);opacity:0}
 }
 
 .app {
-    position: relative;
-    z-index: 1;
-    width: min(1100px, calc(100% - 32px));
-    margin: auto;
-    padding: 38px 0 90px;
+    position:relative;
+    z-index:1;
+    width:min(1100px,calc(100% - 32px));
+    margin:auto;
+    padding:38px 0 110px;
 }
 
-.top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 34px;
+.top,.dashboard-top {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
 }
 
-.brand {
-    font-size: 24px;
-    letter-spacing: 1px;
-}
+.top {margin-bottom:34px}
 
+.brand {font-size:24px;letter-spacing:1px}
 .brand small {
-    display: block;
-    margin-top: 8px;
-    color: var(--muted);
-    font-size: 10px;
-    letter-spacing: 2px;
+    display:block;
+    margin-top:8px;
+    color:var(--muted);
+    font-size:10px;
+    letter-spacing:2px;
 }
 
 .version {
-    color: #aaa;
-    border: 1px solid var(--line);
-    background: var(--soft);
-    padding: 9px 13px;
-    border-radius: 30px;
-    font-size: 10px;
+    color:#aaa;
+    border:1px solid var(--line);
+    background:var(--soft);
+    padding:9px 13px;
+    border-radius:30px;
+    font-size:10px;
 }
 
 .panel {
-    background: linear-gradient(145deg, rgba(255,255,255,.085), rgba(255,255,255,.025));
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    box-shadow: inset 0 1px rgba(255,255,255,.07);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
+    background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    box-shadow:inset 0 1px rgba(255,255,255,.07);
+    backdrop-filter:blur(22px);
+    -webkit-backdrop-filter:blur(22px);
 }
 
-.screen {
-    display: none;
-    animation: appear .45s ease both;
-}
-
-.screen.active {
-    display: block;
-}
+.screen {display:none;animation:appear .45s ease both}
+.screen.active {display:block}
 
 @keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from {opacity:0;transform:translateY(12px)}
+    to {opacity:1;transform:translateY(0)}
 }
 
 .auth-layout {
-    max-width: 520px;
-    margin: 55px auto;
-    padding: 35px;
+    max-width:520px;
+    margin:55px auto;
+    padding:35px;
 }
 
 .eyebrow {
-    color: #aaa;
-    font-size: 10px;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
+    color:#aaa;
+    font-size:10px;
+    letter-spacing:2px;
+    margin-bottom:15px;
 }
 
 h1 {
-    font-size: clamp(25px, 5vw, 36px);
-    font-weight: normal;
-    line-height: 1.3;
+    font-size:clamp(25px,5vw,36px);
+    font-weight:normal;
+    line-height:1.3;
 }
 
 .subtitle {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.7;
-    margin-top: 12px;
-}
-
-.field {
-    margin-top: 22px;
-}
-
-.field label {
-    display: block;
-    color: #bbb;
-    font-size: 10px;
-    margin-bottom: 10px;
-    letter-spacing: 1px;
-}
-
-.field input {
-    width: 100%;
-    height: 49px;
-    padding: 0 15px;
-    color: white;
-    background: rgba(0,0,0,.35);
-    border: 1px solid var(--line);
-    border-radius: 13px;
-    outline: none;
-    transition: .25s;
-    font-size: 13px;
-}
-
-.field input:focus {
-    border-color: rgba(255,255,255,.55);
-    background: rgba(255,255,255,.06);
-}
-
-.field input::placeholder {
-    color: #777;
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.7;
+    margin-top:12px;
 }
 
 .btn {
-    border: 1px solid var(--line);
-    border-radius: 13px;
-    min-height: 46px;
-    padding: 0 18px;
-    color: white;
-    background: rgba(255,255,255,.07);
-    transition: .25s;
-    font-size: 11px;
-    letter-spacing: .5px;
+    border:1px solid var(--line);
+    border-radius:13px;
+    min-height:46px;
+    padding:0 18px;
+    color:white;
+    background:rgba(255,255,255,.07);
+    transition:.25s;
+    font-size:11px;
+    letter-spacing:.5px;
 }
 
 .btn:hover {
-    background: rgba(255,255,255,.15);
-    transform: translateY(-2px);
+    background:rgba(255,255,255,.15);
+    transform:translateY(-2px);
 }
 
-.btn.primary {
-    color: #090909;
-    background: #fff;
-    border-color: white;
+.btn.primary {color:#090909;background:white;border-color:white}
+.btn.primary:hover {background:#ddd}
+.btn.full {width:100%;margin-top:25px}
+.btn.danger {color:#ff7777;border-color:rgba(255,100,100,.25)}
+.btn:disabled {opacity:.4;cursor:not-allowed;transform:none}
+
+.field {margin-top:22px}
+.field label {
+    display:block;
+    color:#bbb;
+    font-size:10px;
+    margin-bottom:10px;
+    letter-spacing:1px;
 }
 
-.btn.primary:hover {
-    background: #d8d8d8;
+.field input {
+    width:100%;
+    height:49px;
+    padding:0 15px;
+    color:white;
+    background:rgba(0,0,0,.35);
+    border:1px solid var(--line);
+    border-radius:13px;
+    outline:none;
+    font-size:13px;
 }
 
-.btn.full {
-    width: 100%;
-    margin-top: 25px;
-}
-
-.btn.danger {
-    color: #ff7777;
-    border-color: rgba(255,100,100,.25);
-}
-
-.btn:disabled {
-    opacity: .4;
-    cursor: not-allowed;
-    transform: none;
-}
+.field input:focus {border-color:rgba(255,255,255,.55)}
+.field input::placeholder {color:#777}
 
 .auth-bottom {
-    margin-top: 25px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
-    text-align: center;
+    margin-top:25px;
+    padding-top:20px;
+    border-top:1px solid var(--line);
+    text-align:center;
 }
 
-.auth-bottom p {
-    color: var(--muted);
-    font-size: 12px;
-    margin-bottom: 12px;
-}
+.auth-bottom p {color:var(--muted);font-size:12px;margin-bottom:12px}
 
 .text-btn {
-    color: white;
-    background: none;
-    border: none;
-    text-decoration: underline;
-    font-size: 11px;
-    opacity: .8;
+    color:white;
+    background:none;
+    border:none;
+    text-decoration:underline;
+    font-size:11px;
+    opacity:.8;
 }
 
-.text-btn:hover {
-    opacity: 1;
-}
+.text-btn:hover {opacity:1}
 
 .message {
-    display: none;
-    margin-top: 16px;
-    padding: 12px;
-    border-radius: 12px;
-    font-size: 12px;
-    line-height: 1.5;
+    display:none;
+    margin-top:16px;
+    padding:12px;
+    border-radius:12px;
+    font-size:12px;
+    line-height:1.5;
 }
 
 .message.error {
-    display: block;
-    color: #ffaaaa;
-    background: rgba(255,70,70,.08);
-    border: 1px solid rgba(255,70,70,.2);
+    display:block;
+    color:#ffaaaa;
+    background:rgba(255,70,70,.08);
+    border:1px solid rgba(255,70,70,.2);
 }
 
 .message.success {
-    display: block;
-    color: #d8ffd8;
-    background: rgba(80,255,130,.07);
-    border: 1px solid rgba(80,255,130,.2);
+    display:block;
+    color:#d8ffd8;
+    background:rgba(80,255,130,.07);
+    border:1px solid rgba(80,255,130,.2);
 }
 
-.dashboard-heading {
-    margin-bottom: 25px;
-}
-
-.dashboard-heading h1 {
-    font-size: 29px;
-}
-
-.dashboard-heading p {
-    color: var(--muted);
-    font-size: 12px;
-    margin-top: 10px;
-}
+.dashboard-heading {margin-bottom:25px}
+.dashboard-heading h1 {font-size:29px}
+.dashboard-heading p {color:var(--muted);font-size:12px;margin-top:10px}
 
 .dashboard-grid {
-    display: grid;
-    grid-template-columns: 1.3fr .7fr;
-    gap: 18px;
+    display:grid;
+    grid-template-columns:1.3fr .7fr;
+    gap:18px;
 }
 
-.section {
-    padding: 24px;
-}
+.section {padding:24px}
 
 .section-title {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 20px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:20px;
 }
 
-.section-title h2 {
-    font-size: 15px;
-    font-weight: normal;
-}
-
-.count {
-    color: #aaa;
-    font-size: 11px;
-}
+.section-title h2 {font-size:15px;font-weight:normal}
+.count {color:#aaa;font-size:11px}
 
 .participant-list {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    max-height: 390px;
-    overflow-y: auto;
-    padding-right: 4px;
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+    max-height:390px;
+    overflow-y:auto;
+    padding-right:4px;
 }
 
 .participant {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 13px;
-    border: 1px solid var(--line);
-    background: rgba(0,0,0,.2);
-    border-radius: 13px;
-    animation: appear .3s ease;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:13px;
+    border:1px solid var(--line);
+    background:rgba(0,0,0,.2);
+    border-radius:13px;
+    animation:appear .3s ease;
 }
 
-.participant-info {
-    min-width: 0;
-}
-
+.participant-info {min-width:0}
 .participant-info strong {
-    display: block;
-    font-size: 12px;
-    font-weight: normal;
-    overflow-wrap: anywhere;
+    display:block;
+    font-size:12px;
+    font-weight:normal;
+    overflow-wrap:anywhere;
 }
 
 .participant-info small {
-    display: block;
-    margin-top: 5px;
-    color: var(--muted);
-    font-size: 10px;
-    overflow-wrap: anywhere;
+    display:block;
+    margin-top:5px;
+    color:var(--muted);
+    font-size:10px;
+    overflow-wrap:anywhere;
 }
 
 .remove-btn {
-    background: transparent;
-    border: none;
-    color: #ff7777;
-    font-size: 19px;
-    padding: 5px 9px;
+    background:transparent;
+    border:none;
+    color:#ff7777;
+    font-size:19px;
+    padding:5px 9px;
 }
 
 .empty {
-    text-align: center;
-    padding: 35px 10px;
-    color: #777;
-    font-size: 12px;
+    text-align:center;
+    padding:35px 10px;
+    color:#777;
+    font-size:12px;
 }
 
-.action-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.action-stack .btn {
-    width: 100%;
-}
+.action-stack {display:flex;flex-direction:column;gap:10px}
+.action-stack .btn {width:100%}
 
 .stat {
-    padding: 18px;
-    margin-bottom: 18px;
-    border: 1px solid var(--line);
-    border-radius: 15px;
-    background: rgba(0,0,0,.18);
+    padding:18px;
+    margin-bottom:18px;
+    border:1px solid var(--line);
+    border-radius:15px;
+    background:rgba(0,0,0,.18);
 }
 
-.stat small {
-    color: var(--muted);
-    font-size: 10px;
-}
-
+.stat small {color:var(--muted);font-size:10px}
 .stat strong {
-    display: block;
-    margin-top: 9px;
-    font-size: 30px;
-    font-weight: normal;
+    display:block;
+    margin-top:9px;
+    font-size:30px;
+    font-weight:normal;
 }
 
-.roulette-panel {
-    padding: 26px;
-    margin-bottom: 18px;
-    overflow: hidden;
-}
-
-.roulette-header {
-    text-align: center;
-    margin-bottom: 24px;
-}
-
-.roulette-header h2 {
-    font-weight: normal;
-    font-size: 20px;
-}
-
-.roulette-header p {
-    color: var(--muted);
-    font-size: 11px;
-    margin-top: 9px;
-}
+.roulette-panel {padding:26px;margin-bottom:18px;overflow:hidden}
+.roulette-header {text-align:center;margin-bottom:24px}
+.roulette-header h2 {font-weight:normal;font-size:20px}
+.roulette-header p {color:var(--muted);font-size:11px;margin-top:9px}
 
 .roulette-window {
-    position: relative;
-    height: 105px;
-    overflow: hidden;
-    border-radius: 15px;
-    border: 1px solid var(--line);
-    background: rgba(0,0,0,.35);
+    position:relative;
+    height:105px;
+    overflow:hidden;
+    border-radius:15px;
+    border:1px solid var(--line);
+    background:rgba(0,0,0,.35);
 }
 
-.roulette-window:before,
-.roulette-window:after {
-    content: "";
-    position: absolute;
-    z-index: 3;
-    top: 0;
-    width: 65px;
-    height: 100%;
-    pointer-events: none;
+.roulette-window:before,.roulette-window:after {
+    content:"";
+    position:absolute;
+    z-index:3;
+    top:0;
+    width:65px;
+    height:100%;
+    pointer-events:none;
 }
 
 .roulette-window:before {
-    left: 0;
-    background: linear-gradient(90deg, #101010, transparent);
+    left:0;
+    background:linear-gradient(90deg,#101010,transparent);
 }
 
 .roulette-window:after {
-    right: 0;
-    background: linear-gradient(270deg, #101010, transparent);
+    right:0;
+    background:linear-gradient(270deg,#101010,transparent);
 }
 
 .roulette-marker {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 4;
-    height: 100%;
-    width: 2px;
-    background: white;
-    box-shadow: 0 0 12px rgba(255,255,255,.6);
+    position:absolute;
+    top:0;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:4;
+    height:100%;
+    width:2px;
+    background:white;
+    box-shadow:0 0 12px rgba(255,255,255,.6);
 }
 
 .roulette-track {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: max-content;
-    padding: 0 50%;
-    transform: translateX(0);
-    will-change: transform;
+    height:100%;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    width:max-content;
+    padding:0 50%;
+    transform:translateX(0);
+    will-change:transform;
 }
 
 .roulette-item {
-    flex: 0 0 180px;
-    width: 180px;
-    height: 62px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 8px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: rgba(255,255,255,.07);
-    font-size: 11px;
-    text-align: center;
-    overflow-wrap: anywhere;
+    flex:0 0 180px;
+    width:180px;
+    height:62px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:8px;
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:rgba(255,255,255,.07);
+    font-size:11px;
+    text-align:center;
+    overflow-wrap:anywhere;
 }
 
-.roulette-item.selected {
-    background: white;
-    color: black;
+.roulette-item.selected {background:white;color:black}
+
+.spin-area {display:flex;justify-content:center;margin-top:22px}
+.spin-btn {min-width:210px;height:53px;font-size:12px}
+
+.winner-modal,.confirm-modal {
+    position:fixed;
+    inset:0;
+    z-index:20;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:rgba(0,0,0,.78);
+    backdrop-filter:blur(12px);
 }
 
-.spin-area {
-    display: flex;
-    justify-content: center;
-    margin-top: 22px;
+.winner-modal.show,.confirm-modal.show {
+    display:flex;
+    animation:appear .35s ease;
 }
 
-.spin-btn {
-    min-width: 210px;
-    height: 53px;
-    font-size: 12px;
+.winner-card,.confirm-card {
+    width:min(440px,100%);
+    padding:35px 25px;
+    text-align:center;
+    border:1px solid rgba(255,255,255,.2);
+    border-radius:24px;
+    background:linear-gradient(145deg,#202020,#090909);
+    box-shadow:0 20px 90px rgba(0,0,0,.6);
 }
 
-.winner-modal {
-    position: fixed;
-    inset: 0;
-    z-index: 20;
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: rgba(0,0,0,.78);
-    backdrop-filter: blur(12px);
-}
-
-.winner-modal.show {
-    display: flex;
-    animation: appear .35s ease;
-}
-
-.winner-card {
-    width: min(440px, 100%);
-    padding: 38px 25px;
-    text-align: center;
-    border: 1px solid rgba(255,255,255,.2);
-    border-radius: 24px;
-    background: linear-gradient(145deg, #202020, #090909);
-    box-shadow: 0 20px 90px rgba(0,0,0,.6);
-}
-
-.winner-card .eyebrow {
-    margin-bottom: 18px;
-}
-
-.winner-card h2 {
-    font-weight: normal;
-    font-size: 25px;
-}
+.confirm-card {width:min(470px,100%)}
+.winner-card h2,.confirm-card h2 {font-weight:normal;font-size:25px}
 
 .winner-name {
-    margin: 25px 0;
-    padding: 20px 10px;
-    border: 1px solid var(--line);
-    background: rgba(255,255,255,.06);
-    border-radius: 15px;
-    font-size: 18px;
-    overflow-wrap: anywhere;
+    margin:25px 0;
+    padding:20px 10px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,.06);
+    border-radius:15px;
+    font-size:18px;
+    overflow-wrap:anywhere;
 }
 
-.winner-actions {
-    display: flex;
-    gap: 10px;
+.winner-actions,.confirm-actions {display:flex;gap:10px}
+.winner-actions .btn,.confirm-actions .btn {flex:1}
+
+.discord-profile {
+    margin:23px 0;
+    padding:18px;
+    background:rgba(255,255,255,.045);
+    border:1px solid var(--line);
+    border-radius:15px;
+    text-align:left;
 }
 
-.winner-actions .btn {
-    flex: 1;
+.discord-profile label {
+    display:block;
+    font-size:9px;
+    color:#999;
+    margin-bottom:7px;
+    letter-spacing:1px;
 }
+
+.discord-value {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:8px;
+    margin-bottom:19px;
+}
+
+.discord-value:last-child {margin-bottom:0}
+.discord-value strong {
+    font-size:12px;
+    font-weight:normal;
+    overflow-wrap:anywhere;
+}
+
+.copy-btn {
+    flex-shrink:0;
+    padding:7px 10px;
+    border:1px solid var(--line);
+    border-radius:9px;
+    color:white;
+    background:rgba(255,255,255,.08);
+    font-size:9px;
+}
+
+.confirm-actions {flex-direction:column}
 
 .toast {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    z-index: 30;
-    opacity: 0;
-    pointer-events: none;
-    padding: 12px 18px;
-    border: 1px solid var(--line);
-    background: #202020;
-    border-radius: 12px;
-    color: white;
-    font-size: 12px;
-    transition: .3s;
+    position:fixed;
+    bottom:24px;
+    left:50%;
+    transform:translateX(-50%) translateY(20px);
+    z-index:30;
+    opacity:0;
+    pointer-events:none;
+    padding:12px 18px;
+    border:1px solid var(--line);
+    background:#202020;
+    border-radius:12px;
+    color:white;
+    font-size:12px;
+    transition:.3s;
 }
 
-.toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-}
+.toast.show {opacity:1;transform:translateX(-50%) translateY(0)}
 
-.dashboard-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    margin-bottom: 22px;
-}
+.dashboard-top {margin-bottom:22px}
+.logout {font-size:10px}
 
-.logout {
-    font-size: 10px;
-}
-
-/* MUSIC PLAYER */
+/* MUSIC */
 
 .music-player {
-    position: fixed;
-    z-index: 15;
-    right: 22px;
-    bottom: 22px;
-    width: min(290px, calc(100% - 30px));
-    padding: 15px;
-    border: 1px solid rgba(255,255,255,.17);
-    border-radius: 18px;
-    background: rgba(20,20,20,.88);
-    backdrop-filter: blur(22px);
-    box-shadow: 0 12px 45px rgba(0,0,0,.45);
+    position:fixed;
+    z-index:15;
+    right:22px;
+    bottom:22px;
+    width:min(290px,calc(100% - 30px));
+    padding:15px;
+    border:1px solid rgba(255,255,255,.17);
+    border-radius:18px;
+    background:rgba(20,20,20,.88);
+    backdrop-filter:blur(22px);
+    box-shadow:0 12px 45px rgba(0,0,0,.45);
 }
 
-.music-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-}
-
-.music-info {
-    min-width: 0;
-}
-
-.music-info strong {
-    display: block;
-    font-size: 11px;
-    font-weight: normal;
-}
-
-.music-info small {
-    display: block;
-    color: #999;
-    font-size: 9px;
-    margin-top: 5px;
-}
-
-.music-controls {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
+.music-top {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.music-info {min-width:0}
+.music-info strong {display:block;font-size:11px;font-weight:normal}
+.music-info small {display:block;color:#999;font-size:9px;margin-top:5px}
 
 .music-button {
-    width: 37px;
-    height: 37px;
-    flex-shrink: 0;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    background: rgba(255,255,255,.1);
-    color: white;
-    font-size: 13px;
-    transition: .2s;
+    width:37px;
+    height:37px;
+    border:1px solid var(--line);
+    border-radius:50%;
+    background:rgba(255,255,255,.1);
+    color:white;
+    font-size:13px;
 }
 
-.music-button:hover {
-    background: white;
-    color: black;
-}
+.music-button:hover {background:white;color:black}
 
-.music-volume {
-    margin-top: 13px;
-}
-
+.music-volume {margin-top:13px}
 .music-volume label {
-    display: flex;
-    justify-content: space-between;
-    color: #aaa;
-    font-size: 9px;
-    margin-bottom: 8px;
+    display:flex;
+    justify-content:space-between;
+    color:#aaa;
+    font-size:9px;
+    margin-bottom:8px;
 }
 
-.music-volume input {
-    width: 100%;
-    accent-color: white;
-    cursor: pointer;
-}
+.music-volume input {width:100%;accent-color:white}
+.music-status {color:#aaa;font-size:9px;margin-top:9px}
 
-.music-status {
-    color: #aaa;
-    font-size: 9px;
-    margin-top: 9px;
-}
-
-@media(max-width: 720px) {
-    .dashboard-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .app {
-        width: calc(100% - 22px);
-        padding-top: 25px;
-    }
-
-    .auth-layout {
-        margin: 35px auto;
-        padding: 24px 19px;
-    }
-
-    .section,
-    .roulette-panel {
-        padding: 18px;
-    }
-
-    .brand {
-        font-size: 19px;
-    }
-
-    .roulette-item {
-        flex-basis: 150px;
-        width: 150px;
-    }
-
-    .winner-actions {
-        flex-direction: column;
-    }
-
-    .music-player {
-        right: 12px;
-        bottom: 12px;
-    }
+@media(max-width:720px) {
+    .dashboard-grid {grid-template-columns:1fr}
+    .app {width:calc(100% - 22px);padding-top:25px}
+    .auth-layout {margin:35px auto;padding:24px 19px}
+    .section,.roulette-panel {padding:18px}
+    .brand {font-size:19px}
+    .roulette-item {flex-basis:150px;width:150px}
+    .winner-actions {flex-direction:column}
+    .music-player {right:12px;bottom:12px}
 }
 </style>
 </head>
@@ -748,199 +570,192 @@ h1 {
 
 <div id="stars"></div>
 
-<!-- Upload your own music.mp3 beside this HTML file -->
 <audio id="backgroundMusic" loop preload="none">
     <source src="music.mp3" type="audio/mpeg">
 </audio>
 
 <div class="app">
 
-    <header class="top">
-        <div class="brand">
-            GIVEAWAY ROULETTE
-            <small>PARTICIPANT & ADMINISTRATION PORTAL</small>
-        </div>
-        <div class="version">V.1.0.0</div>
-    </header>
+<header class="top">
+    <div class="brand">
+        GIVEAWAY ROULETTE
+        <small>PARTICIPANT & ADMINISTRATION PORTAL</small>
+    </div>
+    <div class="version">V.3.0.0</div>
+</header>
 
-    <section id="participantScreen" class="screen active">
-        <div class="panel auth-layout">
-            <div class="eyebrow">PARTICIPANT REGISTRATION</div>
-            <h1>Enter the Roulette.</h1>
-            <p class="subtitle">
-                Submit your information to join the giveaway.
-                Once registered, your name will be added to the participant list.
-            </p>
+<!-- PARTICIPANT LOGIN -->
 
-            <form id="participantForm">
-                <div class="field">
-                    <label for="discordUser">DISCORD USERNAME</label>
-                    <input id="discordUser" type="text"
-                        placeholder="Enter your Discord username"
-                        maxlength="50" required>
-                </div>
+<section id="participantScreen" class="screen active">
+    <div class="panel auth-layout">
+        <div class="eyebrow">PARTICIPANT REGISTRATION</div>
+        <h1>Enter the Roulette.</h1>
+        <p class="subtitle">
+            Connect your Discord account to join the giveaway.
+            Your Discord identity will be verified before registration.
+        </p>
 
-                <div class="field">
-                    <label for="discordId">DISCORD ID</label>
-                    <input id="discordId" type="text"
-                        placeholder="Enter your Discord ID"
-                        maxlength="30" required>
-                </div>
+        <button id="discordLoginButton" class="btn primary full"
+            onclick="discordLogin()">
+            Continue with Discord
+        </button>
 
-                <button class="btn primary full" type="submit">
-                    Join Giveaway
-                </button>
-            </form>
+        <div id="participantMessage" class="message"></div>
 
-            <div id="participantMessage" class="message"></div>
-
-            <div class="auth-bottom">
-                <p>Are you an administrator?</p>
-                <button class="text-btn" onclick="showScreen('adminLoginScreen')">
-                    Administrator Access
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <section id="successScreen" class="screen">
-        <div class="panel auth-layout" style="text-align:center">
-            <div class="eyebrow">REGISTRATION COMPLETE</div>
-            <h1>You're in.</h1>
-            <p class="subtitle">
-                Your registration has been added to this browser's participant list.
-            </p>
-
-            <div class="stat" style="margin-top:25px">
-                <small>REGISTERED AS</small>
-                <strong id="registeredName" style="font-size:19px"></strong>
-            </div>
-
-            <button class="btn primary full" onclick="showScreen('participantScreen')">
-                Back to Registration
+        <div class="auth-bottom">
+            <p>Are you an administrator?</p>
+            <button class="text-btn" onclick="showScreen('adminLoginScreen')">
+                Administrator Access
             </button>
         </div>
-    </section>
+    </div>
+</section>
 
-    <section id="adminLoginScreen" class="screen">
-        <div class="panel auth-layout">
-            <div class="eyebrow">RESTRICTED AREA</div>
-            <h1>Administrator Access.</h1>
-            <p class="subtitle">
-                Sign in using your administrator credentials.
-            </p>
+<!-- SUCCESS -->
 
-            <form id="adminForm">
-                <div class="field">
-                    <label for="adminUsername">USERNAME</label>
-                    <input id="adminUsername" type="text"
-                        placeholder="Administrator username" required>
-                </div>
+<section id="successScreen" class="screen">
+    <div class="panel auth-layout" style="text-align:center">
+        <div class="eyebrow">REGISTRATION COMPLETE</div>
+        <h1>You're in.</h1>
+        <p class="subtitle">
+            Your Discord account has been successfully registered.
+        </p>
 
-                <div class="field">
-                    <label for="adminPassword">PASSWORD</label>
-                    <input id="adminPassword" type="password"
-                        placeholder="Administrator password" required>
-                </div>
-
-                <button class="btn primary full" type="submit">
-                    Sign In
-                </button>
-            </form>
-
-            <div id="adminMessage" class="message"></div>
-
-            <div class="auth-bottom">
-                <button class="text-btn" onclick="showScreen('participantScreen')">
-                    Back to Participant Login
-                </button>
-            </div>
+        <div class="stat" style="margin-top:25px">
+            <small>REGISTERED AS</small>
+            <strong id="registeredName" style="font-size:19px"></strong>
         </div>
-    </section>
 
-    <section id="adminDashboard" class="screen">
+        <button class="btn primary full" onclick="showScreen('participantScreen')">
+            Back to Registration
+        </button>
+    </div>
+</section>
 
-        <div class="dashboard-top">
-            <div class="dashboard-heading">
-                <div class="eyebrow">ADMINISTRATION</div>
-                <h1>Dashboard.</h1>
-                <p>Manage participants and control the giveaway roulette.</p>
+<!-- ADMIN LOGIN -->
+
+<section id="adminLoginScreen" class="screen">
+    <div class="panel auth-layout">
+        <div class="eyebrow">RESTRICTED AREA</div>
+        <h1>Administrator Access.</h1>
+        <p class="subtitle">Sign in using your administrator credentials.</p>
+
+        <form id="adminForm">
+            <div class="field">
+                <label for="adminUsername">USERNAME</label>
+                <input id="adminUsername" type="text"
+                    placeholder="Administrator username" required>
             </div>
 
-            <button class="btn logout" onclick="adminLogout()">
-                Log Out
+            <div class="field">
+                <label for="adminPassword">PASSWORD</label>
+                <input id="adminPassword" type="password"
+                    placeholder="Administrator password" required>
+            </div>
+
+            <button id="adminLoginButton" class="btn primary full" type="submit">
+                Sign In
+            </button>
+        </form>
+
+        <div id="adminMessage" class="message"></div>
+
+        <div class="auth-bottom">
+            <button class="text-btn" onclick="showScreen('participantScreen')">
+                Back to Participant Login
             </button>
         </div>
+    </div>
+</section>
 
-        <div class="panel roulette-panel">
-            <div class="roulette-header">
-                <h2>Giveaway Roulette</h2>
-                <p>One participant will be randomly selected.</p>
+<!-- ADMIN DASHBOARD -->
+
+<section id="adminDashboard" class="screen">
+
+    <div class="dashboard-top">
+        <div class="dashboard-heading">
+            <div class="eyebrow">ADMINISTRATION</div>
+            <h1>Dashboard.</h1>
+            <p>Manage participants and control the giveaway roulette.</p>
+        </div>
+
+        <button class="btn logout" onclick="adminLogout()">Log Out</button>
+    </div>
+
+    <div class="panel roulette-panel">
+        <div class="roulette-header">
+            <h2>Giveaway Roulette</h2>
+            <p>One participant will be randomly selected.</p>
+        </div>
+
+        <div class="roulette-window">
+            <div class="roulette-marker"></div>
+            <div id="rouletteTrack" class="roulette-track">
+                <div class="roulette-item">Ready to spin</div>
+            </div>
+        </div>
+
+        <div class="spin-area">
+            <button id="spinButton" class="btn primary spin-btn"
+                onclick="spinRoulette()">
+                Pick Winner
+            </button>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="panel section">
+            <div class="section-title">
+                <h2>Participants</h2>
+                <span class="count" id="participantCount">0 ENTRIES</span>
             </div>
 
-            <div class="roulette-window">
-                <div class="roulette-marker"></div>
-                <div id="rouletteTrack" class="roulette-track">
-                    <div class="roulette-item">Ready to spin</div>
-                </div>
+            <div id="participantList" class="participant-list">
+                <div class="empty">Loading participants...</div>
+            </div>
+        </div>
+
+        <div class="panel section">
+            <div class="section-title">
+                <h2>Controls</h2>
             </div>
 
-            <div class="spin-area">
-                <button id="spinButton" class="btn primary spin-btn"
-                    onclick="spinRoulette()">
-                    Pick Winner
+            <div class="stat">
+                <small>TOTAL PARTICIPANTS</small>
+                <strong id="totalCount">0</strong>
+            </div>
+
+            <div class="action-stack">
+                <button class="btn" onclick="refreshParticipants()">
+                    Refresh Participants
+                </button>
+
+                <button class="btn" onclick="shuffleParticipants()">
+                    Shuffle Participants
+                </button>
+
+                <button class="btn" onclick="refreshRoulette()">
+                    Refresh Roulette
+                </button>
+
+                <button class="btn" onclick="exportParticipants()">
+                    Export Participants
+                </button>
+
+                <button class="btn danger" onclick="clearParticipants()">
+                    Clear All Participants
                 </button>
             </div>
         </div>
 
-        <div class="dashboard-grid">
-
-            <div class="panel section">
-                <div class="section-title">
-                    <h2>Participants</h2>
-                    <span class="count" id="participantCount">0 ENTRIES</span>
-                </div>
-
-                <div id="participantList" class="participant-list">
-                    <div class="empty">No participants registered yet.</div>
-                </div>
-            </div>
-
-            <div class="panel section">
-                <div class="section-title">
-                    <h2>Controls</h2>
-                </div>
-
-                <div class="stat">
-                    <small>TOTAL PARTICIPANTS</small>
-                    <strong id="totalCount">0</strong>
-                </div>
-
-                <div class="action-stack">
-                    <button class="btn" onclick="shuffleParticipants()">
-                        Shuffle Participants
-                    </button>
-
-                    <button class="btn" onclick="refreshRoulette()">
-                        Refresh Roulette
-                    </button>
-
-                    <button class="btn" onclick="exportParticipants()">
-                        Export Participants
-                    </button>
-
-                    <button class="btn danger" onclick="clearParticipants()">
-                        Clear All Participants
-                    </button>
-                </div>
-            </div>
-
-        </div>
-    </section>
+    </div>
+</section>
 
 </div>
 
 <!-- MUSIC PLAYER -->
+
 <div class="music-player">
     <div class="music-top">
         <div class="music-info">
@@ -948,12 +763,8 @@ h1 {
             <small>GIVEAWAY ATMOSPHERE</small>
         </div>
 
-        <div class="music-controls">
-            <button id="musicButton" class="music-button"
-                aria-label="Play music" onclick="toggleMusic()">
-                ▶
-            </button>
-        </div>
+        <button id="musicButton" class="music-button"
+            aria-label="Play music" onclick="toggleMusic()">▶</button>
     </div>
 
     <div class="music-volume">
@@ -971,6 +782,47 @@ h1 {
     </div>
 </div>
 
+<!-- DISCORD CONFIRMATION -->
+
+<div id="confirmModal" class="confirm-modal">
+    <div class="confirm-card">
+        <div class="eyebrow">DISCORD VERIFICATION</div>
+        <h2>Is this you?</h2>
+        <p class="subtitle">
+            Please verify that this is the Discord account you want to use.
+        </p>
+
+        <div class="discord-profile">
+            <label>DISCORD USERNAME</label>
+            <div class="discord-value">
+                <strong id="confirmUsername">Loading...</strong>
+                <button class="copy-btn" onclick="copyDiscord('username')">COPY</button>
+            </div>
+
+            <label>DISCORD ID</label>
+            <div class="discord-value">
+                <strong id="confirmDiscordId">Loading...</strong>
+                <button class="copy-btn" onclick="copyDiscord('id')">COPY</button>
+            </div>
+        </div>
+
+        <div class="confirm-actions">
+            <button id="confirmRegistrationButton"
+                class="btn primary" onclick="confirmRegistration()">
+                Yes, Continue Registration
+            </button>
+
+            <button class="btn" onclick="cancelRegistration()">
+                No, This Isn't Me
+            </button>
+        </div>
+
+        <div id="confirmMessage" class="message"></div>
+    </div>
+</div>
+
+<!-- WINNER -->
+
 <div id="winnerModal" class="winner-modal">
     <div class="winner-card">
         <div class="eyebrow">GIVEAWAY RESULT</div>
@@ -980,12 +832,8 @@ h1 {
         <div id="winnerName" class="winner-name"></div>
 
         <div class="winner-actions">
-            <button class="btn primary" onclick="copyWinner()">
-                Copy Winner
-            </button>
-            <button class="btn" onclick="closeWinner()">
-                Close
-            </button>
+            <button class="btn primary" onclick="copyWinner()">Copy Winner</button>
+            <button class="btn" onclick="closeWinner()">Close</button>
         </div>
     </div>
 </div>
@@ -993,18 +841,57 @@ h1 {
 <div id="toast" class="toast"></div>
 
 <script>
-/* SETTINGS */
+/* CONFIGURATION */
 
-const ADMIN_USERNAME = "FuxTheGanda";
-const ADMIN_PASSWORD = "FuxTheGanda";
-
-const STORAGE_KEY = "giveawayRouletteParticipants_v3";
+const API_BASE =
+    "https://giveaway-roulette-auth.mjvannesaproduction.workers.dev";
 
 /* STATE */
 
-let participants = loadParticipants();
+let participants = [];
 let isSpinning = false;
 let currentWinner = null;
+let adminToken = null;
+let pendingTicket = null;
+let pendingDiscord = null;
+
+/* API */
+
+async function api(path, options = {}) {
+    const headers = {
+        ...(options.headers || {})
+    };
+
+    if (options.body) {
+        headers["Content-Type"] = "application/json";
+    }
+
+    if (options.admin) {
+        if (!adminToken) throw new Error("Administrator session expired.");
+        headers.Authorization = "Bearer " + adminToken;
+    }
+
+    const response = await fetch(API_BASE + path, {
+        method: options.method || "GET",
+        headers,
+        body: options.body ? JSON.stringify(options.body) : undefined,
+        cache: "no-store"
+    });
+
+    let data;
+
+    try {
+        data = await response.json();
+    } catch {
+        throw new Error("The server returned an invalid response.");
+    }
+
+    if (!response.ok) {
+        throw new Error(data.error || "Request failed.");
+    }
+
+    return data;
+}
 
 /* STARS */
 
@@ -1025,20 +912,15 @@ for (let i = 0; i < 65; i++) {
 const music = document.getElementById("backgroundMusic");
 const musicButton = document.getElementById("musicButton");
 const musicStatus = document.getElementById("musicStatus");
-const volumeSlider = document.getElementById("volumeSlider");
 
-music.volume = 0.35;
+music.volume = .35;
 
 function updateMusicUI() {
-    if (music.paused) {
-        musicButton.textContent = "▶";
-        musicButton.setAttribute("aria-label", "Play music");
-        musicStatus.textContent = "Music paused · Press play to start";
-    } else {
-        musicButton.textContent = "Ⅱ";
-        musicButton.setAttribute("aria-label", "Pause music");
-        musicStatus.textContent = "Now playing · Background music";
-    }
+    musicButton.textContent = music.paused ? "▶" : "Ⅱ";
+    musicButton.setAttribute("aria-label", music.paused ? "Play music" : "Pause music");
+    musicStatus.textContent = music.paused
+        ? "Music paused · Press play to start"
+        : "Now playing · Background music";
 }
 
 async function toggleMusic() {
@@ -1046,7 +928,7 @@ async function toggleMusic() {
         try {
             await music.play();
             updateMusicUI();
-        } catch (error) {
+        } catch {
             musicStatus.textContent = "Couldn't load music · Check music.mp3";
             showToast("Please check that music.mp3 is uploaded.");
         }
@@ -1069,21 +951,6 @@ music.addEventListener("error", () => {
 
 updateMusicUI();
 
-/* STORAGE */
-
-function loadParticipants() {
-    try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        return Array.isArray(saved) ? saved : [];
-    } catch {
-        return [];
-    }
-}
-
-function saveParticipants() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(participants));
-}
-
 /* NAVIGATION */
 
 function showScreen(screenId) {
@@ -1094,8 +961,7 @@ function showScreen(screenId) {
     document.getElementById(screenId).classList.add("active");
 
     if (screenId === "adminDashboard") {
-        renderParticipants();
-        refreshRoulette();
+        refreshParticipants();
     }
 }
 
@@ -1107,66 +973,276 @@ function showMessage(elementId, message, type) {
     element.className = "message " + type;
 }
 
+function clearMessage(elementId) {
+    const element = document.getElementById(elementId);
+    element.textContent = "";
+    element.className = "message";
+}
+
 function showToast(message) {
     const toast = document.getElementById("toast");
     toast.textContent = message;
     toast.classList.add("show");
 
-    setTimeout(() => {
-        toast.classList.remove("show");
-    }, 2400);
+    setTimeout(() => toast.classList.remove("show"), 2400);
 }
 
-/* PARTICIPANT REGISTRATION */
+/* DISCORD OAUTH */
 
-document.getElementById("participantForm").addEventListener("submit", function(event) {
-    event.preventDefault();
+function discordLogin() {
+    const button = document.getElementById("discordLoginButton");
 
-    const username = document.getElementById("discordUser").value.trim();
-    const discordId = document.getElementById("discordId").value.trim();
+    button.disabled = true;
+    button.textContent = "Connecting to Discord...";
 
-    if (!username || !discordId) {
-        showMessage("participantMessage", "Please complete all fields.", "error");
-        return;
+    window.location.href = API_BASE + "/auth/discord";
+}
+
+async function processDiscordTicket() {
+    const params = new URLSearchParams(window.location.search);
+    const ticket = params.get("discord_ticket");
+
+    if (!ticket) return;
+
+    // Remove the ticket from the visible address bar.
+    window.history.replaceState({}, document.title, window.location.pathname);
+
+    pendingTicket = ticket;
+
+    try {
+        const result = await api(
+            "/api/discord/me?ticket=" + encodeURIComponent(ticket)
+        );
+
+        pendingDiscord = {
+            username: result.username,
+            discordId: result.discordId
+        };
+
+        document.getElementById("confirmUsername").textContent =
+            pendingDiscord.username;
+
+        document.getElementById("confirmDiscordId").textContent =
+            pendingDiscord.discordId;
+
+        document.getElementById("confirmModal").classList.add("show");
+
+    } catch (error) {
+        pendingTicket = null;
+        pendingDiscord = null;
+
+        showScreen("participantScreen");
+        showMessage("participantMessage", error.message, "error");
+    }
+}
+
+/* COPY DISCORD INFORMATION */
+
+async function copyText(value) {
+    try {
+        await navigator.clipboard.writeText(value);
+        return true;
+    } catch {
+        const temporary = document.createElement("textarea");
+        temporary.value = value;
+        temporary.style.position = "fixed";
+        temporary.style.opacity = "0";
+        document.body.appendChild(temporary);
+        temporary.select();
+
+        const success = document.execCommand("copy");
+        temporary.remove();
+
+        return success;
+    }
+}
+
+async function copyDiscord(type) {
+    if (!pendingDiscord) return;
+
+    const value = type === "username"
+        ? pendingDiscord.username
+        : pendingDiscord.discordId;
+
+    const copied = await copyText(value);
+
+    showToast(copied ? "Copied successfully!" : "Unable to copy.");
+}
+
+/* CONFIRM REGISTRATION */
+
+async function confirmRegistration() {
+    if (!pendingTicket || !pendingDiscord) return;
+
+    const button = document.getElementById("confirmRegistrationButton");
+
+    button.disabled = true;
+    button.textContent = "Registering...";
+
+    clearMessage("confirmMessage");
+
+    try {
+        const result = await api("/api/register", {
+            method: "POST",
+            body: { ticket: pendingTicket }
+        });
+
+        document.getElementById("registeredName").textContent =
+            result.participant.username;
+
+        document.getElementById("confirmModal").classList.remove("show");
+
+        pendingTicket = null;
+        pendingDiscord = null;
+
+        document.getElementById("confirmUsername").textContent = "";
+        document.getElementById("confirmDiscordId").textContent = "";
+
+        showScreen("successScreen");
+
+    } catch (error) {
+        showMessage("confirmMessage", error.message, "error");
+
+        if (
+            error.message.toLowerCase().includes("expired") ||
+            error.message.toLowerCase().includes("already registered")
+        ) {
+            pendingTicket = null;
+            pendingDiscord = null;
+
+            setTimeout(() => {
+                document.getElementById("confirmModal").classList.remove("show");
+                showScreen("participantScreen");
+                showMessage("participantMessage", error.message, "error");
+            }, 2200);
+        }
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Yes, Continue Registration";
+    }
+}
+
+/* CANCEL REGISTRATION */
+
+async function cancelRegistration() {
+    const ticket = pendingTicket;
+
+    document.getElementById("confirmModal").classList.remove("show");
+
+    pendingTicket = null;
+    pendingDiscord = null;
+
+    if (ticket) {
+        try {
+            await api("/api/discord/cancel", {
+                method: "POST",
+                body: { ticket }
+            });
+        } catch (error) {
+            console.error("Ticket cancellation failed:", error);
+        }
     }
 
-    const participant = {
-        id: Date.now().toString() + Math.random().toString(36).slice(2),
-        username: username,
-        discordId: discordId,
-        registeredAt: new Date().toISOString()
-    };
+    document.getElementById("confirmUsername").textContent = "";
+    document.getElementById("confirmDiscordId").textContent = "";
 
-    participants.push(participant);
-    saveParticipants();
-
-    document.getElementById("registeredName").textContent = username;
-    document.getElementById("participantForm").reset();
-    document.getElementById("participantMessage").className = "message";
-
-    showScreen("successScreen");
-});
+    showScreen("participantScreen");
+    showToast("Registration cancelled.");
+}
 
 /* ADMIN LOGIN */
 
-document.getElementById("adminForm").addEventListener("submit", function(event) {
+document.getElementById("adminForm").addEventListener("submit", async function(event) {
     event.preventDefault();
 
+    const button = document.getElementById("adminLoginButton");
     const username = document.getElementById("adminUsername").value.trim();
     const password = document.getElementById("adminPassword").value;
 
-    if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
-        document.getElementById("adminForm").reset();
-        document.getElementById("adminMessage").className = "message";
+    button.disabled = true;
+    button.textContent = "Signing in...";
+
+    clearMessage("adminMessage");
+
+    try {
+        const result = await api("/api/admin/login", {
+            method: "POST",
+            body: { username, password }
+        });
+
+        adminToken = result.token;
+
+        this.reset();
         showScreen("adminDashboard");
-    } else {
-        showMessage("adminMessage", "Incorrect administrator credentials.", "error");
+        showToast("Administrator login successful.");
+
+    } catch (error) {
+        showMessage("adminMessage", error.message, "error");
+
+    } finally {
+        button.disabled = false;
+        button.textContent = "Sign In";
     }
 });
 
-function adminLogout() {
+/* ADMIN LOGOUT */
+
+async function adminLogout() {
+    try {
+        if (adminToken) {
+            await api("/api/admin/logout", {
+                method: "POST",
+                body: {},
+                admin: true
+            });
+        }
+    } catch (error) {
+        console.error("Logout request failed:", error);
+    }
+
+    adminToken = null;
+    participants = [];
+    currentWinner = null;
+
     showScreen("participantScreen");
     showToast("Administrator logged out.");
+}
+
+/* LOAD PARTICIPANTS FROM CLOUDFLARE */
+
+async function refreshParticipants() {
+    if (!adminToken || isSpinning) return;
+
+    const list = document.getElementById("participantList");
+    list.innerHTML = '<div class="empty">Loading participants...</div>';
+
+    try {
+        const result = await api("/api/admin/participants", {
+            admin: true
+        });
+
+        participants = Array.isArray(result.participants)
+            ? result.participants
+            : [];
+
+        renderParticipants();
+        refreshRoulette();
+
+    } catch (error) {
+        list.innerHTML = "";
+
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = error.message;
+        list.appendChild(empty);
+
+        if (error.message.toLowerCase().includes("authentication")) {
+            adminToken = null;
+            showScreen("participantScreen");
+            showToast("Please sign in again.");
+        }
+    }
 }
 
 /* PARTICIPANT DISPLAY */
@@ -1175,9 +1251,11 @@ function renderParticipants() {
     const list = document.getElementById("participantList");
 
     document.getElementById("participantCount").textContent =
-        participants.length + (participants.length === 1 ? " ENTRY" : " ENTRIES");
+        participants.length +
+        (participants.length === 1 ? " ENTRY" : " ENTRIES");
 
-    document.getElementById("totalCount").textContent = participants.length;
+    document.getElementById("totalCount").textContent =
+        participants.length;
 
     if (participants.length === 0) {
         list.innerHTML = '<div class="empty">No participants registered yet.</div>';
@@ -1217,14 +1295,27 @@ function renderParticipants() {
 
 /* REMOVE PARTICIPANT */
 
-function removeParticipant(id) {
+async function removeParticipant(id) {
     if (isSpinning) return;
 
-    participants = participants.filter(p => p.id !== id);
-    saveParticipants();
-    renderParticipants();
-    refreshRoulette();
-    showToast("Participant removed.");
+    if (!confirm("Remove this participant?")) return;
+
+    try {
+        await api("/api/admin/participants/" + encodeURIComponent(id), {
+            method: "DELETE",
+            admin: true
+        });
+
+        participants = participants.filter(p => p.id !== id);
+
+        renderParticipants();
+        refreshRoulette();
+
+        showToast("Participant removed.");
+
+    } catch (error) {
+        showToast(error.message);
+    }
 }
 
 /* SHUFFLE */
@@ -1234,12 +1325,13 @@ function shuffleParticipants() {
 
     for (let i = participants.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        [participants[i], participants[j]] = [participants[j], participants[i]];
+        [participants[i], participants[j]] =
+            [participants[j], participants[i]];
     }
 
-    saveParticipants();
     renderParticipants();
     refreshRoulette();
+
     showToast("Participants shuffled.");
 }
 
@@ -1249,6 +1341,7 @@ function refreshRoulette() {
     if (isSpinning) return;
 
     const track = document.getElementById("rouletteTrack");
+
     track.style.transition = "none";
     track.style.transform = "translateX(0)";
     track.innerHTML = "";
@@ -1272,13 +1365,14 @@ function refreshRoulette() {
 function secureRandomIndex(max) {
     if (max <= 0) return 0;
 
-    if (window.crypto && window.crypto.getRandomValues) {
-        const values = new Uint32Array(1);
-        window.crypto.getRandomValues(values);
-        return values[0] % max;
-    }
+    const values = new Uint32Array(1);
+    const limit = Math.floor(4294967296 / max) * max;
 
-    return Math.floor(Math.random() * max);
+    do {
+        crypto.getRandomValues(values);
+    } while (values[0] >= limit);
+
+    return values[0] % max;
 }
 
 function spinRoulette() {
@@ -1335,15 +1429,19 @@ function spinRoulette() {
     const winnerElement = track.querySelector('[data-winner="true"]');
     const center = windowElement.clientWidth / 2;
 
-    const target = winnerElement.offsetLeft +
-        winnerElement.offsetWidth / 2 - center;
+    const target =
+        winnerElement.offsetLeft +
+        winnerElement.offsetWidth / 2 -
+        center;
 
     track.style.transition = "none";
     track.style.transform = "translateX(0)";
 
     requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-            track.style.transition = "transform 7s cubic-bezier(.08,.75,.12,1)";
+            track.style.transition =
+                "transform 7s cubic-bezier(.08,.75,.12,1)";
+
             track.style.transform = `translateX(-${target}px)`;
         });
     });
@@ -1377,25 +1475,14 @@ function closeWinner() {
 async function copyWinner() {
     if (!currentWinner) return;
 
-    const text = currentWinner.username;
+    const copied = await copyText(currentWinner.username);
 
-    try {
-        await navigator.clipboard.writeText(text);
-        showToast("Winner copied!");
-    } catch {
-        const temporary = document.createElement("textarea");
-        temporary.value = text;
-        document.body.appendChild(temporary);
-        temporary.select();
-        document.execCommand("copy");
-        temporary.remove();
-        showToast("Winner copied!");
-    }
+    showToast(copied ? "Winner copied!" : "Unable to copy.");
 }
 
-/* CLEAR PARTICIPANTS */
+/* CLEAR ALL PARTICIPANTS */
 
-function clearParticipants() {
+async function clearParticipants() {
     if (isSpinning) return;
 
     if (participants.length === 0) {
@@ -1403,21 +1490,28 @@ function clearParticipants() {
         return;
     }
 
-    const confirmed = confirm("Are you sure you want to remove all participants?");
+    if (!confirm("Are you sure you want to remove ALL participants?")) return;
 
-    if (!confirmed) return;
+    try {
+        await api("/api/admin/participants", {
+            method: "DELETE",
+            admin: true
+        });
 
-    participants = [];
-    currentWinner = null;
+        participants = [];
+        currentWinner = null;
 
-    saveParticipants();
-    renderParticipants();
-    refreshRoulette();
+        renderParticipants();
+        refreshRoulette();
 
-    showToast("All participants cleared.");
+        showToast("All participants cleared.");
+
+    } catch (error) {
+        showToast(error.message);
+    }
 }
 
-/* EXPORT */
+/* EXPORT CSV */
 
 function exportParticipants() {
     if (participants.length === 0) {
@@ -1425,7 +1519,11 @@ function exportParticipants() {
         return;
     }
 
-    const header = ["Discord Username", "Discord ID", "Registration Date"];
+    const header = [
+        "Discord Username",
+        "Discord ID",
+        "Registration Date"
+    ];
 
     const rows = participants.map(p => [
         p.username,
@@ -1435,26 +1533,32 @@ function exportParticipants() {
 
     const csv = [header, ...rows]
         .map(row => row.map(value =>
-            '"' + String(value).replace(/"/g, '""') + '"'
+            '"' + String(value ?? "").replace(/"/g, '""') + '"'
         ).join(","))
         .join("\n");
 
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
+    const blob = new Blob([csv], {
+        type:"text/csv;charset=utf-8;"
+    });
 
+    const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
+
     link.href = url;
     link.download = "giveaway-participants.csv";
     link.click();
 
     URL.revokeObjectURL(url);
+
     showToast("Participant list exported.");
 }
 
 /* INITIALIZE */
 
-renderParticipants();
-refreshRoulette();
+document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("discordLoginButton").disabled = false;
+    processDiscordTicket();
+});
 
 </script>
 </body>
