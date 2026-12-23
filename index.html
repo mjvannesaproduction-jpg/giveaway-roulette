@@ -704,11 +704,46 @@ h1 {
 </style>
 </head>
 
+    <script>
+const music = document.getElementById("backgroundMusic");
+const musicButton = document.getElementById("musicButton");
+
+music.volume = 0.5;
+
+async function playMusic() {
+    try {
+        await music.play();
+        musicButton.textContent = "MUTE";
+    } catch (error) {
+        musicButton.textContent = "PLAY MUSIC";
+    }
+}
+
+function toggleMusic() {
+    if (music.paused) {
+        playMusic();
+    } else {
+        music.pause();
+        musicButton.textContent = "PLAY MUSIC";
+    }
+}
+
+// Automatic playback attempt
+window.addEventListener("load", playMusic);
+
+// Retry when the visitor interacts with the website
+document.addEventListener("pointerdown", function retryMusic() {
+    if (music.paused) {
+        playMusic();
+    }
+}, { once: true });
+    </script>
+    
 <body>
 
 <div id="stars"></div>
 
-<audio id="backgroundMusic" loop preload="none">
+<audio id="backgroundMusic" loop preload="auto">
     <source src="music.mp3" type="audio/mpeg">
 </audio>
 
@@ -891,11 +926,14 @@ h1 {
 </section>
 
 </div>
-
+    
 <!-- FLOATING MUSIC MUTE / UNMUTE -->
-<button id="musicButton" class="music-toggle" type="button"
-    aria-label="Unmute background music" aria-pressed="true" onclick="toggleMusic()">UNMUTE</button>
-
+<button id="musicButton" class="music-toggle"
+    type="button"
+    onclick="toggleMusic()">
+    MUTE
+</button>
+    
 <!-- DISCORD CONFIRMATION -->
 
 <div id="confirmModal" class="confirm-modal">
